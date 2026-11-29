@@ -16,7 +16,7 @@ public class User {
     private Long id;
 
     @Column(nullable = false, length = 100)
-    private String name;
+    private String name;    
 
     @Column(nullable = false, unique = true, length = 100)
     private String email;
@@ -26,7 +26,7 @@ public class User {
 
     // For
     protected User(){
-
+        
     }
 
     public User(String name, String email, String password) {

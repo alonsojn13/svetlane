@@ -17,7 +17,7 @@ function Menu() {
         </summary>
 
         <ul
-          className="absolute backdrop-blur-md bg-overlay-b-sm text-secondary list-none w-full h-dvh text-xl 
+          className="absolute backdrop-blur-md bg-black-300 text-secondary list-none w-full h-dvh text-xl 
         flex flex-col gap-6 p-6"
         >
           <li>

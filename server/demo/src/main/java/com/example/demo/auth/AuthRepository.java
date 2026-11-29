@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 import com.example.demo.user.User;
 
 @Repository 
-public interface AuthRepository extends JpaRepository <User, Long> {
+public interface AuthRepository extends JpaRepository<User, Long> {
         boolean existsByEmail(String email);
 
         User findByEmail(String email);
