@@ -11,6 +11,9 @@ dev-infra: ## up DB, phpMyAdmin
 	
 # ---------- PRODUCCIÓN ----------
 
+prod-update:
+	docker compose build server fastapi
+
 prod-up:
 	docker compose up
 
