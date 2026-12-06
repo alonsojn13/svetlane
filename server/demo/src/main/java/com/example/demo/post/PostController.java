@@ -16,11 +16,9 @@ public class PostController {
     
     private PostService postService;
     
-
     public PostController(PostService postService) {
         this.postService = postService;
     }
-
 
     @PostMapping
     public void createPost(@RequestBody String entity) {
@@ -35,6 +33,13 @@ public class PostController {
     @DeleteMapping
     public void deletePost(@RequestBody String entity) {
     }
+
+    @GetMapping("/ai")
+    public void addPostAI() {
+        postService.addPostAI();
+    }
+
+
     
 
 }

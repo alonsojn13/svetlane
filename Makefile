@@ -5,23 +5,27 @@ help: ## show available cmds
 
 # ---------- DEVELOPMENT ----------
 
-dev-infra: ## Levanta DB y phpMyAdmin
+dev-infra: ## up DB, phpMyAdmin
 	$(DEV) up -d db phpmyadmin
 	
 	
 # ---------- PRODUCCIÓN ----------
 
-prod: ## Levanta todo empaquetado (como producción)
+prod-up:
+	docker compose up
+
+prod-build: ## Levanta todo empaquetado (como producción)
 	docker compose up --build -d
 
 prod-down: ## Detiene todo el stack
 	docker compose down
 	
-	
 build: ## Reconstruye imágenes sin cache
 	docker compose build --no-cache
 
+clean: ## Elimina contenedores y redes (conserva imágenes, volumenes)
+	docker compose down --remove-orphans
 
-clean: ## Elimina contenedores, volúmenes e imágenes huérfanas
+clean-all: ## Elimina contenedores, volúmenes e imágenes huérfanas
 	docker compose down -v --remove-orphans
 	docker image prune -f

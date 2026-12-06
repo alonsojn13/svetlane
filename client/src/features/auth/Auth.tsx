@@ -2,11 +2,13 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import useAuth from "./hooks/useAuth";
 
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
+
+const apiURL = import.meta.env.VITE_SERVER_API_URL;
+
 
 import {
   Card,
@@ -25,8 +27,13 @@ import {
 
 function Auth() {
   const [step, setStep] = useState(1);
-  const { loginUser } = useAuth();
+  
 
+    const [error, setError] = useState();
+//  const navigate = useNavigate();
+
+
+  
   // Helper Functions
 
   const nextStep = () => setStep(step + 1);
@@ -44,6 +51,7 @@ function Auth() {
     lastname: z.string(),
     email: z.string(),
     password: z.string(),
+    confirmPassword: z.string()
   });
 
   const loginSchema = z.object({
@@ -68,12 +76,33 @@ function Auth() {
     formState: { errors: registerErrors },
   } = registerForm;
 
-  const sendFormLogin = (data) => {
-    loginUser(data);
-  };
+  
+  const sendFormLogin = () => {
+    
+};
 
-  const sendFormRegister = (data) => {
-    loginUser(data);
+
+  const sendFormRegister = async (userData) => {
+    console.log(apiURL)
+
+      const res = await fetch(apiURL + "/api/v1/users/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(userData),
+      });
+
+      const data = await res.json();
+      console.log(data)
+
+      if (!res.ok) {
+        setError(data);
+        console.log(error)
+        return;
+      }
+      localStorage.setItem("token", data.token);
+      
+      // navigate("/dashboard");
+    
   };
 
   return (
@@ -246,6 +275,18 @@ function Auth() {
                         type="text"
                         placeholder="***********"
                         {...registerField("password")}
+                      />
+                      {registerErrors.password && <p>Mensaje de error</p>}
+                    </div>
+
+                       <div className="grid gap-2">
+                      <div className="flex justify-between items-center">
+                        <Label>Confirm Password</Label>
+                      </div>
+                      <Input
+                        type="text"
+                        placeholder="***********"
+                        {...registerField("confirmPassword")}
                       />
                       {registerErrors.password && <p>Mensaje de error</p>}
                     </div>

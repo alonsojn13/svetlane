@@ -1,5 +1,6 @@
 package com.example.demo.post;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -24,6 +25,7 @@ public class Post {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Hibernate handle this relation will use id in db, in server this allow post.getUser().getName();
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false)
     private User user; 
@@ -31,17 +33,25 @@ public class Post {
     @Column(length=50, nullable = false)
     private String title;
     
-    @Column(length=50, nullable = false)
+    @Column(length=200, nullable = false)
     private String description;
     
     @Column(length=500, nullable = false)
-    private String photoUrl;
+    private String photoUrl = "";
 
     @Column(nullable = false)
-    private LocalDateTime createdAt;
+    private Instant createdAt = Instant.now();
     
 
     protected Post(){}
+
+
+    public Post(User user, String title, String description, String photoUrl) {
+        this.user = user;
+        this.title = title;
+        this.description = description;
+        this.photoUrl = photoUrl;
+    }
 
 
 
