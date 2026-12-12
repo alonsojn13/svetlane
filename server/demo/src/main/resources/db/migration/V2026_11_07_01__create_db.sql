@@ -1,41 +1,8 @@
-/*
-CREATE TABLE users (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(30) NOT NULL,
-    lastname VARCHAR(30) NOT NULL,
-    biography VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL UNIQUE,
-    password_hash VARCHAR(300) NOT NULL,
-    role VARCHAR(30) NOT NULL,
-    avatar_url VARCHAR(500) NOT NULL,
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-        ON UPDATE CURRENT_TIMESTAMP,
-    last_login_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-        ON UPDATE CURRENT_TIMESTAMP
-) ENGINE = InnoDB
-  DEFAULT CHARACTER SET = utf8mb4
-  COLLATE = utf8mb4_0900_ai_ci;
-
-
-CREATE TABLE posts (
-    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    user_id BIGINT NOT NULL,
-    title VARCHAR(50) NOT NULL,
-    description VARCHAR(200) NOT NULL,
-    photo_url VARCHAR(50) NOT NULL,
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-    CONSTRAINT fk_posts_user
-        FOREIGN KEY (user_id)
-        REFERENCES users (id)
-        ON DELETE RESTRICT
-        ON UPDATE CASCADE
-) ENGINE = InnoDB
-  DEFAULT CHARACTER SET = utf8mb4
-  COLLATE = utf8mb4_0900_ai_ci;
-  */
-
+-- =========================================================
+-- DATABASE: SVETLANE
+-- ENGINE: InnoDB
+-- MYSQL: 8.0.16+
+-- =========================================================
 
 
 CREATE DATABASE IF NOT EXISTS svetlane
@@ -46,7 +13,7 @@ USE svetlane;
 
 
 -- =========================================================
--- USERS - AUTH
+-- 1. USERS - AUTHENTICATION
 -- =========================================================
 
 CREATE TABLE users (
@@ -62,7 +29,7 @@ CREATE TABLE users (
 
     email VARCHAR(100) NOT NULL UNIQUE,
 
-    password_hash VARCHAR(300) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
 
     role VARCHAR(30) NOT NULL DEFAULT 'USER',
 
@@ -78,7 +45,7 @@ CREATE TABLE users (
     CONSTRAINT chk_users_role
         CHECK (role IN ('USER', 'MODERATOR', 'ADMIN')),
 
-    INDEX idx_users_name (name), /* use index to a frequently column to FIND,FILTER,SORT,RELATION; avoid: biograhy, role(because just have 3 values), */
+    INDEX idx_users_name (name),
 
     INDEX idx_users_created_at (created_at)
 
@@ -86,6 +53,10 @@ CREATE TABLE users (
   DEFAULT CHARACTER SET = utf8mb4
   COLLATE = utf8mb4_0900_ai_ci;
 
+
+-- =========================================================
+-- 2. REFRESH TOKENS
+-- =========================================================
 
 CREATE TABLE refresh_tokens (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -108,16 +79,18 @@ CREATE TABLE refresh_tokens (
 
     INDEX idx_refresh_tokens_user_id (user_id),
 
-    INDEX idx_refresh_tokens_expires_at (expires_at)
+    INDEX idx_refresh_tokens_expires_at (expires_at),
+
+    INDEX idx_refresh_tokens_user_revoked
+        (user_id, revoked_at)
 
 ) ENGINE = InnoDB
   DEFAULT CHARACTER SET = utf8mb4
   COLLATE = utf8mb4_0900_ai_ci;
 
 
-
 -- =========================================================
--- CONTACTS - FRIEND REQUESTS - BLOCKS
+-- 3. FRIEND REQUESTS
 -- =========================================================
 
 CREATE TABLE friend_requests (
@@ -134,33 +107,71 @@ CREATE TABLE friend_requests (
     CONSTRAINT fk_friend_requests_sender
         FOREIGN KEY (sender_id)
         REFERENCES users (id)
-        ON DELETE RESTRICT
+        ON DELETE CASCADE
         ON UPDATE CASCADE,
 
     CONSTRAINT fk_friend_requests_receiver
         FOREIGN KEY (receiver_id)
         REFERENCES users (id)
-        ON DELETE RESTRICT
+        ON DELETE CASCADE
         ON UPDATE CASCADE,
 
     CONSTRAINT uq_friend_request_pair
         UNIQUE (sender_id, receiver_id),
 
     CONSTRAINT chk_friend_request_status
-        CHECK (
-            status IN (
-                'PENDING', /* whether user accepts or rejects a request, this entry will be deleted*/
-            )
-        ),
+        CHECK (status IN ('PENDING')),
 
     CONSTRAINT chk_friend_request_different_users
-        CHECK (sender_id <> receiver_id), /* <> avoid a user sends a request to himself  */
+        CHECK (sender_id <> receiver_id),
+
+    INDEX idx_friend_requests_receiver_status
+        (receiver_id, status)
 
 ) ENGINE = InnoDB
   DEFAULT CHARACTER SET = utf8mb4
   COLLATE = utf8mb4_0900_ai_ci;
 
-/* CREATE TABLE CONTACTS */
+
+-- =========================================================
+-- 4. CONTACTS
+-- =========================================================
+
+CREATE TABLE contacts (
+    user_1_id BIGINT NOT NULL,
+
+    user_2_id BIGINT NOT NULL,
+
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (user_1_id, user_2_id),
+
+    CONSTRAINT fk_contacts_user_1
+        FOREIGN KEY (user_1_id)
+        REFERENCES users (id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+
+    CONSTRAINT fk_contacts_user_2
+        FOREIGN KEY (user_2_id)
+        REFERENCES users (id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+
+    CONSTRAINT chk_contacts_different_users
+        CHECK (user_1_id < user_2_id),
+
+    INDEX idx_contacts_user_2
+        (user_2_id)
+
+) ENGINE = InnoDB
+  DEFAULT CHARACTER SET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci;
+
+
+-- =========================================================
+-- 5. USER BLOCKS
+-- =========================================================
 
 CREATE TABLE user_blocks (
     blocker_id BIGINT NOT NULL,
@@ -195,7 +206,7 @@ CREATE TABLE user_blocks (
 
 
 -- =========================================================
--- POSTS
+-- 6. POSTS
 -- =========================================================
 
 CREATE TABLE posts (
@@ -205,25 +216,16 @@ CREATE TABLE posts (
 
     content TEXT NOT NULL,
 
-    photo_1_url VARCHAR(500),
-
-    photo_2_url VARCHAR(500),
-
-    photo_3_url VARCHAR(500),
-
-    video_1_url VARCHAR(500),
-
-    video_2_url VARCHAR(500),
-
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT fk_posts_user
         FOREIGN KEY (user_id)
         REFERENCES users (id)
-        ON DELETE RESTRICT
+        ON DELETE CASCADE
         ON UPDATE CASCADE,
 
-    INDEX idx_posts_user(user_id)
+    INDEX idx_posts_user_created
+        (user_id, created_at)
 
 ) ENGINE = InnoDB
   DEFAULT CHARACTER SET = utf8mb4
@@ -231,124 +233,114 @@ CREATE TABLE posts (
 
 
 -- =========================================================
--- CHAT AND MESSAGES
+-- 7. POST MEDIA
 -- =========================================================
 
-CREATE TABLE chat (
+CREATE TABLE post_media (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
 
-    user_1 VARCHAR(100) NULL,
+    post_id BIGINT NOT NULL,
 
-    user_1 VARCHAR(500) NULL,
+    media_url VARCHAR(500) NOT NULL,
 
-    created_by BIGINT NOT NULL,
+    media_type VARCHAR(20) NOT NULL,
 
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-        ON UPDATE CURRENT_TIMESTAMP,
-
-    CONSTRAINT fk_conversations_creator
-        FOREIGN KEY (created_by)
-        REFERENCES users (id)
-        ON DELETE RESTRICT
+    CONSTRAINT fk_post_media_post
+        FOREIGN KEY (post_id)
+        REFERENCES posts (id)
+        ON DELETE CASCADE
         ON UPDATE CASCADE,
 
-    CONSTRAINT fk_posts_user
-        FOREIGN KEY (user_id)
-        REFERENCES users (id)
-        ON DELETE RESTRICT
-        ON UPDATE CASCADE,
+    CONSTRAINT chk_post_media_type
+        CHECK (media_type IN ('IMAGE', 'VIDEO')),
 
-    INDEX idx_conversations_updated_at
-        (updated_at)
+    INDEX idx_post_media_post
+        (post_id)
 
 ) ENGINE = InnoDB
   DEFAULT CHARACTER SET = utf8mb4
   COLLATE = utf8mb4_0900_ai_ci;
 
+
+-- =========================================================
+-- 8. CHATS
+-- =========================================================
+
+CREATE TABLE chats (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+
+    user_1_id BIGINT NOT NULL,
+
+    user_2_id BIGINT NOT NULL,
+
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_chats_user_1
+        FOREIGN KEY (user_1_id)
+        REFERENCES users (id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+
+    CONSTRAINT fk_chats_user_2
+        FOREIGN KEY (user_2_id)
+        REFERENCES users (id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+
+    CONSTRAINT chk_chats_different_users
+        CHECK (user_1_id < user_2_id),
+
+    CONSTRAINT uq_chats_users
+        UNIQUE (user_1_id, user_2_id),
+
+    INDEX idx_chats_user_2
+        (user_2_id)
+
+) ENGINE = InnoDB
+  DEFAULT CHARACTER SET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci;
+
+
+-- =========================================================
+-- 9. MESSAGES
+-- =========================================================
 
 CREATE TABLE messages (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
 
-    conversation_id BIGINT NOT NULL,
+    chat_id BIGINT NOT NULL,
 
     sender_id BIGINT NOT NULL,
 
-    type VARCHAR(30) NOT NULL,
-
-    content TEXT NULL,
-
-    reply_to_message_id BIGINT NULL,
-
-    status VARCHAR(30) NOT NULL DEFAULT 'SENT',
+    content TEXT NOT NULL,
 
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-        ON UPDATE CURRENT_TIMESTAMP,
-
-    deleted_at TIMESTAMP NULL DEFAULT NULL,
-
-    CONSTRAINT fk_messages_conversation
-        FOREIGN KEY (conversation_id)
-        REFERENCES conversations (id)
+    CONSTRAINT fk_messages_chat
+        FOREIGN KEY (chat_id)
+        REFERENCES chats (id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
 
     CONSTRAINT fk_messages_sender
         FOREIGN KEY (sender_id)
         REFERENCES users (id)
-        ON DELETE RESTRICT
+        ON DELETE CASCADE
         ON UPDATE CASCADE,
 
-    CONSTRAINT fk_messages_reply
-        FOREIGN KEY (reply_to_message_id)
-        REFERENCES messages (id)
-        ON DELETE SET NULL
-        ON UPDATE CASCADE,
+    INDEX idx_messages_chat_created
+        (chat_id, created_at),
 
-    CONSTRAINT chk_message_type
-        CHECK (
-            type IN (
-                'TEXT',
-                'IMAGE',
-                'VIDEO',
-                'AUDIO',
-                'FILE',
-                'SYSTEM'
-            )
-        ),
-
-    CONSTRAINT chk_message_status
-        CHECK (
-            status IN (
-                'SENT',
-                'DELIVERED',
-                'READ',
-                'FAILED'
-            )
-        ),
-
-    INDEX idx_messages_conversation_created
-        (conversation_id, created_at),
-
-    INDEX idx_messages_sender_created
-        (sender_id, created_at)
+    INDEX idx_messages_sender
+        (sender_id)
 
 ) ENGINE = InnoDB
   DEFAULT CHARACTER SET = utf8mb4
   COLLATE = utf8mb4_0900_ai_ci;
 
 
-
 -- =========================================================
--- NOTIFICATIONS
--- =========================================================
-
-
--- =========================================================
--- REPORTS AND MODERATION
+-- 10. REPORTS - MODERATION
 -- =========================================================
 
 CREATE TABLE reports (
@@ -358,20 +350,24 @@ CREATE TABLE reports (
 
     target_id BIGINT NOT NULL,
 
+    moderator_id BIGINT NULL DEFAULT NULL,
+
     reason VARCHAR(50) NOT NULL,
 
     description VARCHAR(1000) NULL,
 
     status VARCHAR(30) NOT NULL DEFAULT 'OPEN',
 
-    moderator_id BIGINT NULL,
-
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-    resolved_at TIMESTAMP NULL DEFAULT NULL,
 
     CONSTRAINT fk_reports_reporter
         FOREIGN KEY (reporter_id)
+        REFERENCES users (id)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+
+    CONSTRAINT fk_reports_target
+        FOREIGN KEY (target_id)
         REFERENCES users (id)
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
@@ -381,16 +377,6 @@ CREATE TABLE reports (
         REFERENCES users (id)
         ON DELETE SET NULL
         ON UPDATE CASCADE,
-
-    CONSTRAINT chk_reports_target_type
-        CHECK (
-            target_type IN (
-                'USER',
-                'POST',
-                'COMMENT',
-                'MESSAGE'
-            )
-        ),
 
     CONSTRAINT chk_reports_status
         CHECK (
@@ -402,15 +388,19 @@ CREATE TABLE reports (
             )
         ),
 
+    CONSTRAINT chk_reports_different_users
+        CHECK (reporter_id <> target_id),
+
     INDEX idx_reports_status_created
         (status, created_at),
 
     INDEX idx_reports_target
-        (target_type, target_id),
+        (target_id),
 
-    INDEX idx_reports_reporter
-        (reporter_id, created_at)
+    INDEX idx_reports_moderator
+        (moderator_id)
 
 ) ENGINE = InnoDB
   DEFAULT CHARACTER SET = utf8mb4
   COLLATE = utf8mb4_0900_ai_ci;
+
