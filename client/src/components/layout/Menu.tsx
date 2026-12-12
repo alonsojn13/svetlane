@@ -10,9 +10,8 @@ function handleLogout() {}
 
 function Menu() {
   return (
-    <>
-      <details className="w-full">
-        <summary className="p-4">
+      <details className="w-full ">
+        <summary className="p-4 list-none">
           <img src={hamMenu} alt="" className="h-8" />
         </summary>
 
@@ -21,17 +20,23 @@ function Menu() {
         flex flex-col gap-6 p-6"
         >
           <li>
-            <Link to="/daily-learning">Continue</Link>
+            <Link to="/feed">People</Link>
+          </li>
+          <li>
+            <Link to="/contacts">Contacts</Link> {/* Chat*/}
           </li>
           <li>
             <Link to="/mailbox">Mailbox</Link>
           </li>
-          <li>
-            <Link to="/contacts">Contacts</Link>
-          </li>
 
           <br />
 
+          <li>
+            <Link to="/daily-learning">Continue</Link> {/* daily lessons */}
+          </li>
+          <li>
+            <Link to="/free-review">Review</Link>
+          </li>
           <details>
             <summary className="flex gap-4 items-center">
               Progress
@@ -49,17 +54,14 @@ function Menu() {
               </li>
             </ul>
           </details>
-          <li>
-            <Link to="/free-review">Review</Link>
-          </li>
+
+          <br />
 
           <li>
             <Link to="/plans">Plans</Link>
           </li>
- <li>
-            <Link to="/tests">Tests</Link>
-          </li>
-          <section className="flex justify-between gap-4">
+
+          <section className="flex justify-between gap-4 mt-10">
             <ul className="flex gap-4">
               <li>
                 <Link to="/home">
@@ -77,12 +79,7 @@ function Menu() {
                   <img src={spanishFlag} alt="" className="h-6" />
                 </Link>
               </li>
-              <li>
-                <Link to="/user/">
-                  <img src={spanishFlag} alt="" className="h-6" />
-                </Link>
-              </li>
-                     
+             
             </ul>
             <img
               onClick={() => handleLogout()}
@@ -92,8 +89,8 @@ function Menu() {
             />
           </section>
         </ul>
+        
       </details>
-    </>
   );
 }
 

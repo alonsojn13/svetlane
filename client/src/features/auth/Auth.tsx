@@ -9,7 +9,6 @@ import { Input } from "@/components/ui/input";
 
 const apiURL = import.meta.env.VITE_SERVER_API_URL;
 
-
 import {
   Card,
   CardContent,
@@ -27,13 +26,10 @@ import {
 
 function Auth() {
   const [step, setStep] = useState(1);
-  
 
-    const [error, setError] = useState();
-//  const navigate = useNavigate();
+  const [error, setError] = useState();
+  //  const navigate = useNavigate();
 
-
-  
   // Helper Functions
 
   const nextStep = () => setStep(step + 1);
@@ -51,7 +47,7 @@ function Auth() {
     lastname: z.string(),
     email: z.string(),
     password: z.string(),
-    confirmPassword: z.string()
+    confirmPassword: z.string(),
   });
 
   const loginSchema = z.object({
@@ -76,86 +72,72 @@ function Auth() {
     formState: { errors: registerErrors },
   } = registerForm;
 
-  
-  const sendFormLogin = () => {
-    
-};
-
+  const sendFormLogin = () => {};
 
   const sendFormRegister = async (userData) => {
-    console.log(apiURL)
+    console.log(apiURL);
 
-      const res = await fetch(apiURL + "/api/v1/users/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(userData),
-      });
+    const res = await fetch(apiURL + "/api/v1/users/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(userData),
+    });
 
-      const data = await res.json();
-      console.log(data)
+    const data = await res.json();
+    console.log(data);
 
-      if (!res.ok) {
-        setError(data);
-        console.log(error)
-        return;
-      }
-      localStorage.setItem("token", data.token);
-      
-      // navigate("/dashboard");
-    
+    if (!res.ok) {
+      setError(data);
+      console.log(error);
+      return;
+    }
+    localStorage.setItem("token", data.token);
+
+    // navigate("/dashboard");
   };
 
   return (
     <div className="flex min-h-dvh flex-col ">
-    
       {/* Hero */}
-      <section className="mb-3 bg-foreground text-background p-8 rounded-b-4xl">
+      <section className="mb-3 bg-foreground text-background rounded-b-4xl border-b-4 border-b-[#000000] relative overflow-hidden">
+        <video src="/video/bg.mp4" autoPlay loop className="absolute w-full h-full object-cover opacity-30"></video>
 
-        <header className="flex justify-between mb-6">
-          <h1>Svetlane</h1>
-        </header>
+        <div className="p-8 ">
+          <header className="flex justify-between mb-6">
+            <h1>Svetlane</h1>
+          </header>
 
-        <h2 className="text-4xl font-bold mb-6 tracking-tighter">
-          Feel yourself confident <br />{" "}
-          <span className="text-terciary">what your learning.</span>{" "}
-        </h2>
+          <h2 className="text-4xl font-bold mb-6 tracking-tighter">
+            Feel yourself confident <br />{" "}
+            <span className="text-terciary">what your learning.</span>{" "}
+          </h2>
 
-        <div className="flex gap-2 items-center">
-          <AvatarGroup className="flex">
-            <Avatar>
-              <AvatarImage src="./img/user1.png" alt="@shadcn"  />
-              <AvatarFallback>CN</AvatarFallback>
-            </Avatar>
-            <Avatar>
-              <AvatarImage
-                src="./img/user2.png"
-                alt="@maxleiter"
-              />
-              <AvatarFallback>LR</AvatarFallback>
-            </Avatar>
-            <Avatar >
-              <AvatarImage
-                src="./img/user3.png"
-                alt="@evilrabbit" 
-              />
-              <AvatarFallback>ER</AvatarFallback>
-            </Avatar>
-            <Avatar >
-              <AvatarImage
-                src="./img/user4.png"
-                alt="@evilrabbit" 
-              />
-              <AvatarFallback>ER</AvatarFallback>
-            </Avatar>
-          </AvatarGroup>
+          <div className="flex gap-2 items-center">
+            <AvatarGroup className="flex">
+              <Avatar>
+                <AvatarImage src="./img/user1.png" alt="@shadcn" />
+                <AvatarFallback>CN</AvatarFallback>
+              </Avatar>
+              <Avatar>
+                <AvatarImage src="./img/user2.png" alt="@maxleiter" />
+                <AvatarFallback>LR</AvatarFallback>
+              </Avatar>
+              <Avatar>
+                <AvatarImage src="./img/user3.png" alt="@evilrabbit" />
+                <AvatarFallback>ER</AvatarFallback>
+              </Avatar>
+          
+            </AvatarGroup>
 
-          <span className="text-sm text-terciary">+500 people feel confident speaking.</span>
+            <span className="text-sm">
+              +729 people feel confident at speaking.
+            </span>
+          </div>
         </div>
       </section>
 
       {/* Form */}
       <div className="m-3">
-
         {/* Login */}
         {step == 1 && (
           <div>
@@ -164,7 +146,7 @@ function Auth() {
                 <CardHeader>
                   <CardTitle>I was waiting you.</CardTitle>
                   <CardDescription>
-                    It's great to see you're alive.
+                    Let's continue with this aventure.
                   </CardDescription>
                 </CardHeader>
 
@@ -222,11 +204,13 @@ function Auth() {
           </div>
         )}
 
-
         {/* Register */}
         {step == 2 && (
           <div>
-            <form onSubmit={handleRegisterSubmit(sendFormRegister)} className="mb-3">
+            <form
+              onSubmit={handleRegisterSubmit(sendFormRegister)}
+              className="mb-3"
+            >
               <Card className="pt-0">
                 <CardHeader>
                   <CardTitle>Starts the Adventure.</CardTitle>
@@ -279,7 +263,7 @@ function Auth() {
                       {registerErrors.password && <p>Mensaje de error</p>}
                     </div>
 
-                       <div className="grid gap-2">
+                    <div className="grid gap-2">
                       <div className="flex justify-between items-center">
                         <Label>Confirm Password</Label>
                       </div>
@@ -300,7 +284,7 @@ function Auth() {
               </Card>
             </form>
 
-             <section className="flex flex-col text-center gap-3">
+            <section className="flex flex-col text-center gap-3">
               <span>Or continue with</span>
 
               <section className="flex gap-2">
@@ -313,8 +297,7 @@ function Auth() {
               </section>
 
               <p>
-                Don't you have an account?{" "}
-                <b onClick={backStep}>Login</b>{" "}
+                Don't you have an account? <b onClick={backStep}>Login</b>{" "}
               </p>
             </section>
           </div>

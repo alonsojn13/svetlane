@@ -15,22 +15,23 @@
 
 ## 🛠 Tech Stack
 
-| Layer          | Technology                                        |
-| -------------- | ------------------------------------------------- |
-| Frontend       | React v19; TypeScript v7; Tailwind CSS v4; Shadcn |
-| Backend        | Java Spring Boot v4; JUnit 5; Flyway              |
-| Database       | MySQL 8, PHPMyAdmin;                              |
-| Storage        |                                                   |
-| Auth           | JWT                                               |
-| Infrastructure | Docker                                            |
-| AI             | Qwen, Whisper.                                    |
+| Layer          | Technology                                            |
+| -------------- | ----------------------------------------------------- |
+| Client         | React v19 - TypeScript v7 - Tailwind CSS v4 - Shadcn |
+| Server         | Java Spring Boot v4 - JUnit 5 - Flyway               |
+| Database       | MySQL 8 - PHPMyAdmin                                  |
+| AI Integration | Python - FastAPI - Ollama                             |
+| Storage        |                                                       |
+| Auth           | JWT                                                   |
+| Infrastructure | Docker                                                |
+| AI Models      | Qwen 3.5:2B                                           |
 
 ## 🔐 Safety & Privacy
 
 - Users can report, block, and mute other accounts
 - Content is moderated through automated filters and human review
 - Users can export or delete their data at any time (GDPR compliant)
-- Minimum age: 16
+- Minimum age: 14
 
 API documentation is available at `/api/docs` when running locally.
 

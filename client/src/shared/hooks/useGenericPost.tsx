@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const apiURL = import.meta.env.SERVER_API_URL;
+const apiURL = import.meta.env.VITE_SERVER_API_URL;
 
 function useGenericPost() {
   const [data, setData] = useState(null);
