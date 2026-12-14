@@ -1,9 +1,9 @@
-package com.example.demo.user.mapper;
+package com.example.demo.features.user.mapper;
 
 import org.springframework.stereotype.Component;
 
-import com.example.demo.user.User;
-import com.example.demo.user.dto.UserResponse;
+import com.example.demo.features.user.User;
+import com.example.demo.features.user.dto.UserResponse;
 
 @Component 
 public class UserMapper {

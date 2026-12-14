@@ -25,6 +25,7 @@ public class PostAIUserService {
                 .version(HttpClient.Version.HTTP_1_1)
                 .build();
 
+                
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create("http://fastapi:8000/generate"))
                 .header("Content-Type", "application/json")

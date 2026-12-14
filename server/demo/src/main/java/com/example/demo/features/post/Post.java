@@ -1,11 +1,10 @@
-package com.example.demo.post;
-
+package com.example.demo.features.post;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import com.example.demo.user.User;
+import com.example.demo.features.user.User;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

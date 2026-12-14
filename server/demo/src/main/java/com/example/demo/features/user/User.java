@@ -1,4 +1,4 @@
-package com.example.demo.user;
+package com.example.demo.features.user;
 
 import java.time.Instant;
 

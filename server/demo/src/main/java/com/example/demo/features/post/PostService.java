@@ -1,12 +1,11 @@
-package com.example.demo.post;
-
+package com.example.demo.features.post;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
 import com.example.demo.ai.PostUser.PostAIUserService;
-import com.example.demo.user.User;
-import com.example.demo.user.UserRepository;
+import com.example.demo.features.user.User;
+import com.example.demo.features.user.UserRepository;
 
 @Service
 public class PostService {
