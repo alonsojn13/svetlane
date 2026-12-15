@@ -8,7 +8,12 @@ import java.util.List;
 
 public record CreatePostRequest(
         @NotBlank
-        @Size(max = 10_000)
+        @Size(max = 50)
+        String title,
+
+        @NotBlank
+        @Size(max = 200)
         String content
+
 ) {
 }

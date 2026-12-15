@@ -35,7 +35,7 @@ public class Post {
     @Column(length=200, nullable = false)
     private String description;
     
-    @Column(length=500, nullable = false)
+    @Column(length=500)
     private String photoUrl = "";
 
     @Column(nullable = false)
@@ -45,11 +45,20 @@ public class Post {
     protected Post(){}
 
 
-    public Post(User user, String title, String description, String photoUrl) {
+    public Post(User user, String title, String description) {
         this.user = user;
         this.title = title;
         this.description = description;
-        this.photoUrl = photoUrl;
+    }
+
+
+    public User getUser() {
+        return user;
+    }
+
+
+    public void setUser(User user) {
+        this.user = user;
     }
 
 

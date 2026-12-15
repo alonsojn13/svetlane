@@ -1,4 +1,4 @@
-package com.example.demo.user;
+package com.example.demo.features.user;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -7,12 +7,13 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import com.example.demo.features.auth.dto.LoginRequest;
+import com.example.demo.features.auth.dto.RegisterRequest;
+import com.example.demo.features.user.dto.UpdateProfileRequest;
 import com.example.demo.security.JwtService;
 import com.example.demo.shared.ApiException;
-import com.example.demo.user.dto.LoginRequest;
-import com.example.demo.user.dto.LoginResponse;
-import com.example.demo.user.dto.RegisterRequest;
-import com.example.demo.user.mapper.UserMapper;
+
+import jakarta.transaction.Transactional;
 
 @Service
 public class UserService {
@@ -28,26 +29,13 @@ public class UserService {
 
     }
 
-    public User profile(Long id) {
-        return userRepository.findById(id)
-                .orElseThrow(() -> new ApiException(
-                        HttpStatus.NOT_FOUND,
-                        "User not found"));
-
-    }
-
-    /*  */
-
     public User register(RegisterRequest request) {
+        String email = request.email(); // improve by real ignore case.
 
-        if (!request.password().equals(request.confirmPassword())) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "Password doesn't matches");
-        }
-
-        String email = request.email().trim().toLowerCase();
-
-        if (userRepository.existsByEmail(email)) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "Email is alredy registered");
+        if (userRepository.existsByEmailIgnoreCase(email)) {
+            throw new ApiException(
+                    HttpStatus.CONFLICT,
+                    "Email is already registered");
         }
 
         String passwordHash = passwordEncoder.encode(request.password());
@@ -59,22 +47,68 @@ public class UserService {
                 passwordHash);
 
         return userRepository.save(user);
-
     }
 
     public String login(LoginRequest request) {
-
         String email = request.email();
-        String password = request.password();
 
-        User user = userRepository.findByEmail(email);
+        User user = userRepository.findByEmailIgnoreCase(email)
+                .orElseThrow(() -> new BadCredentialsException("Invalid email or password"));
 
-        if (user == null || !passwordEncoder.matches(password, user.getPasswordHash())) {
-            throw new BadCredentialsException("Invalid email or password");
+        if (!passwordEncoder.matches(
+                request.password(),
+                user.getPasswordHash())) {
+            throw new BadCredentialsException(
+                    "Invalid email or password");
         }
 
-        return jwtService.generateToken(user.getId(), user.getRole());
-
+        return jwtService.generateToken(
+                user.getId(),
+                user.getRole());
     }
+
+    @Transactional
+    public User findById(Long userId) {
+        return userRepository.findById(userId)
+                .orElseThrow(() -> new ApiException(
+                        HttpStatus.NOT_FOUND,
+                        "User not found"));
+    }
+
+    public User updateProfile(
+            Long authenticatedUserId,
+            UpdateProfileRequest request) {
+        User user = findById(authenticatedUserId);
+
+        if (request.biography() != null) {
+            user.setBiography(request.biography().trim());
+        }
+
+        if (request.avatarUrl() != null) {
+            user.setAvatarUrl(request.avatarUrl().trim());
+        }
+
+        return userRepository.save(user);
+    }
+
+        public void deleteAccount(
+            Long authenticatedUserId,
+            String rawPassword
+    ) {
+        User user = findById(authenticatedUserId);
+
+        if (!passwordEncoder.matches(
+                rawPassword,
+                user.getPasswordHash()
+        )) {
+            throw new ApiException(
+                    HttpStatus.FORBIDDEN,
+                    "Invalid password"
+            );
+        }
+
+        userRepository.delete(user);
+    }
+
 
 }
