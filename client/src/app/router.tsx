@@ -1,7 +1,5 @@
 import { createBrowserRouter } from "react-router-dom";
 
-import NotFound from "../shared/pages/NotFound.js";
-import Home from "../shared/pages/Home.js";
 import Auth from "../features/auth/Auth.tsx";
 import PrivateLayout from "@/app/PrivateLayout.tsx";
 import UserProfile from "@/features/user/pages/UserProfile.tsx";
@@ -15,6 +13,8 @@ import FreeReview from "@/features/learning/pages/Review.tsx";
 import Config from "@/features/config/pages/Config.tsx";
 import PublicLayout from "./PublicLayout.tsx";
 import Contacts from "@/features/social/pages/Contacts.tsx";
+import NotFound from "@/pages/NotFound.tsx";
+import Home from "@/pages/Home.tsx";
 
 export const router = createBrowserRouter([
   {

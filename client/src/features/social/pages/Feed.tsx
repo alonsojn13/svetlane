@@ -1,37 +1,37 @@
+import { useEffect } from "react";
+import useGenericGet from "@/hooks/useGenericGet";
+
 function Feed() {
+  const {
+    data,
+    loading,
+    error,
+    getItem,
+  } = useGenericGet();
+
+  useEffect(() => {
+    getItem("/feed");
+  }, []);
+
+  if (loading) {
+    return <p>Loading feed...</p>;
+  }
+
+  if (error) {
+    return <p>Could not load feed.</p>;
+  }
+
+  const posts = data?.items ?? [];
+
   return (
-    <div>
-      <section>
-        <article>
-        
-          <header>
-            <a href="">
-              {" "}
-              {/* link to user profile*/}
-              <span>
-                Alonso Nuñez <img src="/icons/spanish-flag.svg" alt="" />
-              </span>
-              <p>Learning English</p>
-            </a>
-          </header>
-          <span>2 hours ago</span>
-
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi, in.
-          </p>
-
-        {/* optionals if user sends*/}
-          <video src=""></video>
-          <img src="" alt="" />
-
-          <div>
-            <img src="" alt="" /> {/* send request */}
-            <img src="" alt="" /> {/* report account */}
-          </div>
-
+    <section>
+      {posts.map((post) => (
+        <article key={post.id}>
+          <h2>{post.author?.name}</h2>
+          <p>{post.description ?? post.content}</p>
         </article>
-      </section>
-    </div>
+      ))}
+    </section>
   );
 }
 

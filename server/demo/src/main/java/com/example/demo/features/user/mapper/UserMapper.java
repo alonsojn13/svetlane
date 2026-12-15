@@ -4,6 +4,7 @@ import org.springframework.stereotype.Component;
 
 import com.example.demo.features.user.User;
 
+/* 
 @Component 
 public class UserMapper {
 
@@ -23,3 +24,5 @@ public class UserMapper {
     }
 
 }
+
+ */
