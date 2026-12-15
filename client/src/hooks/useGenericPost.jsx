@@ -1,6 +1,6 @@
-import { useState } from "react";
+import React, { useEffect, useState } from "react";
 
-const apiURL = import.meta.env.VITE_SERVER_API_URL;
+import { API_URL } from "@/config.js";
 
 function useGenericPost() {
   const [data, setData] = useState(null);
@@ -10,12 +10,11 @@ function useGenericPost() {
   const addItem = async (url, payload) => {
     setLoading(true);
     setError(null);
-    setData(null);
 
     const token = localStorage.getItem("token");
 
     try {
-      const res = await fetch(apiURL + "/api/v1" + url, {
+      const res = await fetch(API_URL + "/api/v1" + url, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -24,13 +23,16 @@ function useGenericPost() {
         body: JSON.stringify(payload),
       });
 
-      const result = await res.json();
+      const text = await response.text();
+      const result = text ? JSON.parse(text) : null;
 
-      if (res.status == 204) {
-        return true;
-      } else if (!res.ok) {
-        setError(result);
-        throw result;
+      if (!response.ok) {
+        throw (
+          result || {
+            message: "Request failed",
+            status: response.status,
+          }
+        );
       }
 
       setData(result);

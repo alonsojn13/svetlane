@@ -72,35 +72,90 @@ function Auth() {
     formState: { errors: registerErrors },
   } = registerForm;
 
-  const sendFormLogin = () => {};
+  const sendFormLogin = async (credentials) => {
+    setError(undefined);
+
+    try {
+      const response = await fetch(`${apiURL}/api/v1/auth/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(credentials),
+      });
+
+      const text = await response.text();
+      const data = text ? JSON.parse(text) : null;
+
+      if (!response.ok) {
+        throw (
+          data || {
+            message: "Login failed",
+          }
+        );
+      }
+
+      const token = data.token;
+
+      if (!token) {
+        throw new Error("The server did not return a token");
+      }
+
+      localStorage.setItem("token", token);
+    } catch (error) {
+      setError(error);
+      console.error(error);
+    }
+  };
 
   const sendFormRegister = async (userData) => {
-    console.log(apiURL);
+    setError(undefined);
 
-    const res = await fetch(apiURL + "/api/v1/users/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(userData),
-    });
+    try {
+      const response = await fetch(`${apiURL}/api/v1/auth/register`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: userData.name,
+          lastname: userData.lastname,
+          email: userData.email,
+          password: userData.password,
+        }),
+      });
 
-    const data = await res.json();
-    console.log(data);
+      const text = await response.text();
+      const data = text ? JSON.parse(text) : null;
 
-    if (!res.ok) {
-      setError(data);
-      console.log(error);
-      return;
+      if (!response.ok) {
+        throw (
+          data || {
+            message: "Registration failed",
+          }
+        );
+      }
+      // navigate("/dashboard");
+
+      setStep(1);
+    } catch (error) {
+      setError(error);
+      console.error(error);
     }
-    localStorage.setItem("token", data.token);
-
-    // navigate("/dashboard");
   };
+
+
 
   return (
     <div className="flex min-h-dvh flex-col ">
       {/* Hero */}
       <section className="mb-3 bg-foreground text-background rounded-b-4xl border-b-4 border-b-[#000000] relative overflow-hidden">
-        <video src="/video/bg.mp4" autoPlay loop className="absolute w-full h-full object-cover opacity-30"></video>
+        <video
+          src="/video/bg.mp4"
+          autoPlay
+          loop
+          className="absolute w-full h-full object-cover opacity-30"
+        ></video>
 
         <div className="p-8 ">
           <header className="flex justify-between mb-6">
@@ -126,7 +181,6 @@ function Auth() {
                 <AvatarImage src="./img/user3.png" alt="@evilrabbit" />
                 <AvatarFallback>ER</AvatarFallback>
               </Avatar>
-          
             </AvatarGroup>
 
             <span className="text-sm">

@@ -1,3 +1,6 @@
+import { useEffect } from "react";
+import useGenericGet from "@/hooks/useGenericGet";
+
 import user4 from "../img/user4.png";
 import location from "../img/location.svg";
 import dotGreen from "../img/dot-green.svg";
@@ -18,6 +21,21 @@ const languages = [
 ];
 
 function UserProfile() {
+
+  const {
+    data: user,
+    loading,
+    error,
+    getItem,
+  } = useGenericGet();
+
+  useEffect(() => {
+    getItem("/users/1");
+  }, []);
+
+
+
+
   return (
     <>
       <div className="mx-auto max-w-5xl">
