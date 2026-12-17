@@ -1,5 +1,6 @@
 package com.example.demo.features.post;
 
+import java.util.List;
 import java.util.Optional;
 
 import com.example.demo.features.post.dto.CreatePostRequest;
@@ -25,6 +26,12 @@ public class PostService {
         this.postRepository = postRepository;
         this.postAIUserService = postAIUserService;
         this.userRepository = userRepository;
+    }
+
+    public List<Post> getPosts(){
+        System.out.println("obtenienod------------");
+        System.out.println(postRepository.findAll());
+        return postRepository.findAll();
     }
 
     public Post createPost(

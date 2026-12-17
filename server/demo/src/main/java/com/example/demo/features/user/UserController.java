@@ -2,6 +2,7 @@ package com.example.demo.features.user;
 
 import com.example.demo.features.user.dto.DeleteAccountRequest;
 import com.example.demo.features.user.dto.UpdateProfileRequest;
+import com.example.demo.features.user.mapper.UserMapper;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -11,16 +12,18 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/v1/users")
 public class UserController {
 
+    private final UserMapper userMapper;
     private final UserService userService;
 
-    public UserController(UserService userService) {
+    public UserController(UserService userService, UserMapper userMapper) {
         this.userService = userService;
+        this.userMapper = userMapper;
     }
 
     @GetMapping("/{userId}")
     public ResponseEntity<?> getUser(
             @PathVariable Long userId) {
-        return ResponseEntity.ok(userService.findById(userId));
+        return ResponseEntity.ok(userMapper.toResponse(userService.findById(userId)));
     }
 
     @PatchMapping("/me")

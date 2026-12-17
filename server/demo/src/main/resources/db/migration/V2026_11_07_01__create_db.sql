@@ -204,9 +204,12 @@ COLLATE=utf8mb4_0900_ai_ci;
 CREATE TABLE posts (
     id BIGINT NOT NULL AUTO_INCREMENT,
     user_id BIGINT NOT NULL,
+    title TEXT NOT NULL,
     content TEXT NOT NULL,
 
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    photo_url TEXT NOT NULL,
 
     CONSTRAINT pk_posts PRIMARY KEY (id),
 

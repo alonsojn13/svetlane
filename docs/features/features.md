@@ -6,7 +6,6 @@
 Health
 Register
 Login
-Logout
 
 # CHAT
 
@@ -19,6 +18,9 @@ Logout
 # NOTIFICATION
 
 # POST
+
+Create
+Get all
 
 # SEARCH
 

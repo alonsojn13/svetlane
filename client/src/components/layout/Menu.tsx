@@ -19,7 +19,7 @@ function Menu() {
 
         <ul
           className="absolute backdrop-blur-md bg-black/80 text-secondary list-none w-full h-dvh text-xl 
-        flex flex-col gap-6 p-6"
+        flex flex-col gap-8 p-8"
         >
           <li>
             <Link to="/feed">Meet People</Link>

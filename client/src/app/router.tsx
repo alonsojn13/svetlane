@@ -15,6 +15,7 @@ import PublicLayout from "./PublicLayout.tsx";
 import Contacts from "@/features/social/pages/Contacts.tsx";
 import NotFound from "@/pages/NotFound.tsx";
 import Home from "@/pages/Home.tsx";
+import Feed from "@/features/social/pages/Feed.tsx";
 
 export const router = createBrowserRouter([
   {
@@ -32,7 +33,7 @@ export const router = createBrowserRouter([
       {
         /* Social Media */
       },
-      { path: "/feed", element: <Mailbox /> },
+      { path: "/feed", element: <Feed /> },
       { path: "/contacts", element: <Contacts /> },
       { path: "/mailbox", element: <Mailbox /> },
 

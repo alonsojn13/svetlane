@@ -49,3 +49,7 @@ clean: ## Elimina contenedores y redes (conserva imágenes, volumenes)
 clean-all: ## Elimina contenedores, volúmenes e imágenes huérfanas
 	docker compose down -v --remove-orphans
 	docker image prune -f
+
+
+clean-db:
+	docker compose down -v db

@@ -22,10 +22,9 @@ function useGenericGet() {
 
       });
 
-      const text = await response.json();
-      const result = text ? JSON.parse(text) : null;
+      const result = await response.json();
 
-
+      console.log(result)
       if (!response.ok) {
         throw result || { message: "Request failed", status: response.status}
       }

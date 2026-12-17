@@ -27,10 +27,20 @@ public class PostController {
         this.postService = postService;
     }
 
+
+    @GetMapping
+    public ResponseEntity<?> getPosts() {
+         return ResponseEntity
+                .status(201)
+                .body(postService.getPosts());
+    }
+
+
     @PostMapping
     public ResponseEntity<?> createPost(
            Authentication authentication,  @Valid @RequestBody CreatePostRequest request) {
-               Long userId = currentUserId(authentication);
+            
+            Long userId = currentUserId(authentication);
 
         Post post = postService.createPost(userId, request);
 

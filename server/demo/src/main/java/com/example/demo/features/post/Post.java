@@ -33,7 +33,7 @@ public class Post {
     private String title;
     
     @Column(length=200, nullable = false)
-    private String description;
+    private String content;
     
     @Column(length=500)
     private String photoUrl = "";
@@ -45,10 +45,10 @@ public class Post {
     protected Post(){}
 
 
-    public Post(User user, String title, String description) {
+    public Post(User user, String title, String content) {
         this.user = user;
         this.title = title;
-        this.description = description;
+        this.content = content;
     }
 
 
@@ -61,6 +61,57 @@ public class Post {
         this.user = user;
     }
 
+
+    public Long getId() {
+        return id;
+    }
+
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+
+    public String getTitle() {
+        return title;
+    }
+
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+
+    public String getContent() {
+        return content;
+    }
+
+
+    public void setContent(String content) {
+        this.content = content;
+    }
+
+
+    public String getPhotoUrl() {
+        return photoUrl;
+    }
+
+
+    public void setPhotoUrl(String photoUrl) {
+        this.photoUrl = photoUrl;
+    }
+
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
+
+    public void setCreatedAt(Instant createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    
 
 
 

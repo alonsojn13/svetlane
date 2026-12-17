@@ -1,6 +1,5 @@
 package com.example.demo.security;
 
-
 import java.util.List;
 
 import org.springframework.context.annotation.Bean;
@@ -76,28 +75,41 @@ public class SecurityConfig {
                                                 // Mandatory, because navigator sends a previous request
                                                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
-                                                // for login an register
+                                                // AUTH
                                                 .requestMatchers(
                                                                 HttpMethod.GET,
                                                                 "/api/v1/auth/**")
                                                 .permitAll()
 
-                                                    .requestMatchers(
+                                                .requestMatchers(
                                                                 HttpMethod.POST,
                                                                 "/api/v1/auth/**")
                                                 .permitAll()
 
+                                                // USERS
                                                 .requestMatchers(
                                                                 HttpMethod.GET,
-                                                                "/api/v1/ai/**")
-                                                .permitAll()
+                                                                "/api/v1/users/**")
+                                                .authenticated()
 
                                                 .requestMatchers(
                                                                 HttpMethod.POST,
-                                                                "/api/v1/ai/**")
-                                                .permitAll()
+                                                                "/api/v1/users/**")
+                                                .authenticated()
 
+                                                // FEED & POSTS
+                                                .requestMatchers(
+                                                                HttpMethod.GET,
+                                                                "/api/v1/posts/**")
+                                                .authenticated()
+
+                                                .requestMatchers(
+                                                                HttpMethod.POST,
+                                                                "/api/v1/posts/**")
+                                                .authenticated()
                                                 // All doesn't matches will be blocked
+
+                                                
                                                 .anyRequest()
                                                 .denyAll()
 
