@@ -2,7 +2,7 @@ package com.example.demo.features.post.dto;
 
 import java.time.Instant;
 
-import com.example.demo.features.user.dto.UserInfoResponse;
+import com.example.demo.features.social.user.dto.UserInfoResponse;
 
 public record PostResponse(
 

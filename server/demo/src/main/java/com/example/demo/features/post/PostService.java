@@ -1,13 +1,14 @@
 package com.example.demo.features.post;
 
-import com.example.demo.features.user.mapper.UserMapper;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 import com.example.demo.features.post.dto.CreatePostRequest;
 import com.example.demo.features.post.dto.PostResponse;
+import com.example.demo.features.social.user.User;
+import com.example.demo.features.social.user.UserRepository;
+import com.example.demo.features.social.user.mapper.UserMapper;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -15,8 +16,6 @@ import org.springframework.stereotype.Service;
 
 import com.example.demo.ai.PostUser.PostAIUserService;
 import com.example.demo.features.post.dto.CreatePostRequest;
-import com.example.demo.features.user.User;
-import com.example.demo.features.user.UserRepository;
 import com.example.demo.shared.ApiException;
 
 @Service
@@ -35,22 +34,22 @@ public class PostService {
         this.userMapper = userMapper;
     }
 
-    public List<PostResponse> getPosts(){
+    public List<PostResponse> getPosts() {
         List<Post> postsRaw = postRepository.findAll();
 
         List<PostResponse> refinedPosts = new ArrayList<>();
-        
-        for(int i = 0; i < postsRaw.size(); i++){
 
-        PostResponse post = new PostResponse(
+        for (int i = 0; i < postsRaw.size(); i++) {
 
-        userMapper.toResponse(postsRaw.get(i).getUser()),
-        postsRaw.get(i).getContent(),
-        postsRaw.get(i).getTitle(),
-        postsRaw.get(i).getPhotoUrl(),
-        postsRaw.get(i).getCreatedAt());
+            PostResponse post = new PostResponse(
 
-        refinedPosts.add(post);
+                    userMapper.toResponse(postsRaw.get(i).getUser()),
+                    postsRaw.get(i).getTitle(),
+                    postsRaw.get(i).getContent(),
+                    postsRaw.get(i).getPhotoUrl(),
+                    postsRaw.get(i).getCreatedAt());
+
+            refinedPosts.add(post);
 
         }
 
@@ -112,11 +111,12 @@ public class PostService {
 
             User user = optionalUser.orElse(null);
 
-            String title = "Test1";
-            String description = postAIUserService.createMessage();
+            String title = "Good Morning";
+            String prompt = "Create message about an interesting fact about biotechnology, neurosciense, galaxy, or AI, choose whatever topic you want, max 80 characters, only text without special characters.";
 
-            System.out.println(description);
-            Post post = new Post(user, title, description.length() > 150 ? description.substring(0, 100) : description);
+            String content = postAIUserService.createMessage(prompt);
+
+            Post post = new Post(user, title, content.length() > 150 ? content.substring(0, 100) : content);
 
             postRepository.save(post);
 

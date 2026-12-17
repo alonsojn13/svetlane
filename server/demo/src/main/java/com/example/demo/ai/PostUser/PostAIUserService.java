@@ -15,11 +15,10 @@ import tools.jackson.databind.ObjectMapper;
 // docker exec -it ollama ollama pull qwen3.5:2b
 public class PostAIUserService {
 
-    public String createMessage() throws Exception {
+    public String createMessage(String prompt) throws Exception {
 
         System.out.println("Executing AI request...");
 
-        String prompt = "Create message about an interesting fact about biotechnology, neurosciense, galaxy, or AI, choose whatever topic you want, max 80 characters, only text without special characters.";
         String json = "{\"prompt\":\"" + prompt + "\"}";
 
         HttpClient client = HttpClient.newBuilder()

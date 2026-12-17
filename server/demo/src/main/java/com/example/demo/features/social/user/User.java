@@ -1,4 +1,4 @@
-package com.example.demo.features.user;
+package com.example.demo.features.social.user;
 
 import java.time.Instant;
 
@@ -23,8 +23,11 @@ public class User {
     @Column(nullable = false, length = 30)
     private String lastname;
 
+    @Column(length=50)
+    private String username;
+
     @Column(nullable = false, length = 100)
-    private String biography = "";
+    private String biography = ".";
 
     @Column(nullable = false, unique = true, length = 100)
     private String email;
@@ -153,6 +156,18 @@ public class User {
         this.lastLoginAt = lastLoginAt;
     }
 
+
+
+    public String getUsername() {
+        return username;
+    }
+
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    
 
     
 

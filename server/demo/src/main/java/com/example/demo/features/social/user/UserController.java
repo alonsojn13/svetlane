@@ -1,12 +1,16 @@
-package com.example.demo.features.user;
+package com.example.demo.features.social.user;
 
-import com.example.demo.features.user.dto.DeleteAccountRequest;
-import com.example.demo.features.user.dto.UpdateProfileRequest;
-import com.example.demo.features.user.mapper.UserMapper;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.example.demo.features.social.user.dto.DeleteAccountRequest;
+import com.example.demo.features.social.user.dto.UpdateProfileRequest;
+import com.example.demo.features.social.user.mapper.UserMapper;
+
 
 @RestController
 @RequestMapping("/api/v1/users")
@@ -44,13 +48,10 @@ public class UserController {
         return ResponseEntity.noContent().build();
     }
 
-    @PostMapping("/{userId}/friend-request")
-    public ResponseEntity<?> sendFriendRequest(
-            @PathVariable Long userId) {
-        return ResponseEntity.status(201).build();
-    }
+ 
+    
 
-    @DeleteMapping("/{userId}/friend-request")
+    @DeleteMapping("/friend-request/{userId}")
     public ResponseEntity<Void> cancelFriendRequest(
             @PathVariable Long userId) {
         return ResponseEntity.noContent().build();

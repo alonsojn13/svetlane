@@ -1,12 +1,14 @@
-package com.example.demo.features.user.dto;
+package com.example.demo.features.social.user.dto;
 
 import java.time.Instant;
 
 public record UserInfoResponse(
+    Long id,
 String name,
     String lastname,
-    String avatarUrl,
+    String username,
     String biography,
+    String avatarUrl,
     Instant createdAt
 
 ) {

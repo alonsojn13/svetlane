@@ -4,8 +4,8 @@ import com.example.demo.features.auth.dto.LoginRequest;
 import com.example.demo.features.auth.dto.LogoutRequest;
 import com.example.demo.features.auth.dto.RefreshTokenRequest;
 import com.example.demo.features.auth.dto.RegisterRequest;
-import com.example.demo.features.user.User;
-import com.example.demo.features.user.UserService;
+import com.example.demo.features.social.user.User;
+import com.example.demo.features.social.user.UserService;
 
 import jakarta.validation.Valid;
 

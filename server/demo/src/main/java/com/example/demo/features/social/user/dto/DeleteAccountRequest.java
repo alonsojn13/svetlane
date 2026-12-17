@@ -1,4 +1,4 @@
-package com.example.demo.features.user.dto;
+package com.example.demo.features.social.user.dto;
 
 import jakarta.validation.constraints.NotBlank;
 

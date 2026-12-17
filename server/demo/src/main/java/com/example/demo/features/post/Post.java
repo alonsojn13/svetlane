@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import com.example.demo.features.user.User;
+import com.example.demo.features.social.user.User;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

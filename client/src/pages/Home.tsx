@@ -10,9 +10,6 @@ function Home() {
 
   const id = decoded?.sub;
 
-  console.log(token);
-  console.log(id);
-
   useEffect(() => {
     if (id) {
       getItem("/users/" + id);

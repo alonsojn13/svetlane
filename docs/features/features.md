@@ -9,7 +9,9 @@ Login
 
 # CHAT
 
-# CONTACT
+# CONTACTS
+
+Send friend request
 
 # MODERATION
 
@@ -27,4 +29,4 @@ Get all
 # AI
 
 Sends posts automatically.
-Sends messages automatically.
+Sends messages to contacts automatically.

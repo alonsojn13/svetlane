@@ -1,4 +1,4 @@
-package com.example.demo.features.user;
+package com.example.demo.features.social.user;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 import com.example.demo.features.auth.dto.LoginRequest;
 import com.example.demo.features.auth.dto.RegisterRequest;
-import com.example.demo.features.user.dto.UpdateProfileRequest;
+import com.example.demo.features.social.user.dto.UpdateProfileRequest;
 import com.example.demo.security.JwtService;
 import com.example.demo.shared.ApiException;
 
@@ -26,7 +26,6 @@ public class UserService {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
-
     }
 
     public User register(RegisterRequest request) {
@@ -62,7 +61,6 @@ public class UserService {
                     "Invalid email or password");
         }
 
-        System.out.println("es correcta");
         return jwtService.generateToken(
                 user.getId(),
                 user.getRole());
@@ -108,5 +106,6 @@ public class UserService {
 
         userRepository.delete(user);
     }
+    
 
 }

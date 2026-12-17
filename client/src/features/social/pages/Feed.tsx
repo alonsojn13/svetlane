@@ -3,6 +3,7 @@ import useGenericGet from "@/hooks/useGenericGet";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { jwtDecode } from "jwt-decode";
 
 import {
   Card,
@@ -17,11 +18,24 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import useGenericPost from "@/hooks/useGenericPost";
 
+const token = localStorage.getItem("token");
+const decoded = token ? jwtDecode(token) : null;
+
+const id = decoded?.sub;
+
+// work with dates.
+const date = new Date("2026-12-17T16:10:06Z");
+
+
 function Feed() {
   const { data: dataPosts, loading, error, getItem } = useGenericGet();
 
-  
-  const { data: dataPost, loading: loadingPost, error: errorPost, addItem } = useGenericPost();
+  const {
+    data: dataPost,
+    loading: loadingPost,
+    error: errorPost,
+    addItem,
+  } = useGenericPost();
 
   useEffect(() => {
     getItem("/posts");
@@ -46,9 +60,7 @@ function Feed() {
     console.log(formData);
 
     addItem("/posts", formData);
-    
   };
-
 
   /* 
   if (loading) {
@@ -60,6 +72,10 @@ if (error) {
   return <p>Could not load feed.</p>;
 }
 */
+
+  function sendFriendRequest(userId) {
+    addItem("/friend-requests/" + userId,{});
+  }
 
   return (
     <section>
@@ -107,13 +123,18 @@ if (error) {
         </Card>
       </form>
 */}
-      {dataPosts && dataPosts.map((post,index) => (
-        <div key={index}>
-          <h1>{post.title}</h1>
-          <h1>{post.content}</h1>
-           </div>
-      ))}
-
+      {dataPosts &&
+        dataPosts.map((post, index) => (
+          <article key={index}>
+            <img src={post.user.avatarUrl} alt="" className="h-10" />
+            {post.user.name} {post.user.lastname}
+            <h1>{post.title}</h1>
+            <h1>{post.content}</h1>
+            <button onClick={() => sendFriendRequest(post.user.id)}>
+              friend request
+            </button>
+          </article>
+        ))}
     </section>
   );
 }

@@ -1,12 +1,21 @@
-import { useState } from "react";
+import useGenericGet from "@/hooks/useGenericGet";
+import { useEffect, useState } from "react";
 
 function Mailbox() {
   const [step, setStep] = useState(1);
 
+    const { data: dataFriendRequests, loading, error, getItem } = useGenericGet();
+
+    useEffect(() => {
+      getItem("/friend-requests");
+    },[dataFriendRequests])
+
+    if(dataFriendRequests){
+      console.log(dataFriendRequests)
+    }
 
   return (
     <div>
-
       <section>
       
       <button onClick={() => setStep(1)}>Received</button>
