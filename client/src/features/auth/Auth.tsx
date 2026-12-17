@@ -23,12 +23,13 @@ import {
   AvatarGroup,
   AvatarImage,
 } from "@/components/ui/avatar";
+import { useNavigate } from "react-router-dom";
 
 function Auth() {
   const [step, setStep] = useState(1);
 
   const [error, setError] = useState();
-  //  const navigate = useNavigate();
+  const navigate = useNavigate();
 
   // Helper Functions
 
@@ -40,8 +41,7 @@ function Auth() {
     }
   };
 
-  // Schemas:
-
+  // Schemas of rules:
   const registerSchema = z.object({
     name: z.string(),
     lastname: z.string(),
@@ -55,7 +55,7 @@ function Auth() {
     password: z.string(),
   });
 
-  // Forms with schema:
+  // Asign each form a schema
   const registerForm = useForm({ resolver: zodResolver(registerSchema) });
   const loginForm = useForm({ resolver: zodResolver(loginSchema) });
 
@@ -72,8 +72,12 @@ function Auth() {
     formState: { errors: registerErrors },
   } = registerForm;
 
-  const sendFormLogin = async (credentials) => {
+  const sendFormLogin = async () => {
     setError(undefined);
+    
+    const formData = loginForm.getValues();
+
+    console.log(formData);
 
     try {
       const response = await fetch(`${apiURL}/api/v1/auth/login`, {
@@ -81,7 +85,11 @@ function Auth() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(credentials),
+        body: JSON.stringify({
+                    email: formData.email,
+          password: formData.password,
+
+        }),
       });
 
       const text = await response.text();
@@ -101,6 +109,7 @@ function Auth() {
         throw new Error("The server did not return a token");
       }
 
+      navigate("/home");
       localStorage.setItem("token", token);
     } catch (error) {
       setError(error);
@@ -108,8 +117,11 @@ function Auth() {
     }
   };
 
-  const sendFormRegister = async (userData) => {
+  const sendFormRegister = async () => {
     setError(undefined);
+
+    const formData = registerForm.getValues();
+    console.log(formData);
 
     try {
       const response = await fetch(`${apiURL}/api/v1/auth/register`, {
@@ -118,10 +130,10 @@ function Auth() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          name: userData.name,
-          lastname: userData.lastname,
-          email: userData.email,
-          password: userData.password,
+          name: formData.name,
+          lastname: formData.lastname,
+          email: formData.email,
+          password: formData.password,
         }),
       });
 
@@ -135,7 +147,6 @@ function Auth() {
           }
         );
       }
-      // navigate("/dashboard");
 
       setStep(1);
     } catch (error) {
@@ -154,6 +165,9 @@ function Auth() {
           src="/video/bg.mp4"
           autoPlay
           loop
+          muted
+          playsInline
+          preload="auto"
           className="absolute w-full h-full object-cover opacity-30"
         ></video>
 

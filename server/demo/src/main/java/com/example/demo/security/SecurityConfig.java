@@ -76,25 +76,16 @@ public class SecurityConfig {
                                                 // Mandatory, because navigator sends a previous request
                                                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
-                                                // Anyone can check products:
+                                                // for login an register
                                                 .requestMatchers(
                                                                 HttpMethod.GET,
-                                                                "/api/v1/users/**")
+                                                                "/api/v1/auth/**")
                                                 .permitAll()
 
-                                                .requestMatchers(
+                                                    .requestMatchers(
                                                                 HttpMethod.POST,
-                                                                "/api/v1/users/**")
+                                                                "/api/v1/auth/**")
                                                 .permitAll()
-
-
-                                                .requestMatchers(
-                                                                HttpMethod.GET,
-                                                                "/api/v1/posts/**")
-                                                .permitAll()
-
-
-
 
                                                 .requestMatchers(
                                                                 HttpMethod.GET,

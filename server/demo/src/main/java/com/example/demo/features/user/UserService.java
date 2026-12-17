@@ -62,9 +62,11 @@ public class UserService {
                     "Invalid email or password");
         }
 
+        System.out.println("es correcta");
         return jwtService.generateToken(
                 user.getId(),
                 user.getRole());
+
     }
 
     @Transactional
@@ -91,24 +93,20 @@ public class UserService {
         return userRepository.save(user);
     }
 
-        public void deleteAccount(
+    public void deleteAccount(
             Long authenticatedUserId,
-            String rawPassword
-    ) {
+            String rawPassword) {
         User user = findById(authenticatedUserId);
 
         if (!passwordEncoder.matches(
                 rawPassword,
-                user.getPasswordHash()
-        )) {
+                user.getPasswordHash())) {
             throw new ApiException(
                     HttpStatus.FORBIDDEN,
-                    "Invalid password"
-            );
+                    "Invalid password");
         }
 
         userRepository.delete(user);
     }
-
 
 }

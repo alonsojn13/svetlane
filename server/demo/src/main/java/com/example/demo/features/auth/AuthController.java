@@ -39,6 +39,8 @@ public class AuthController {
             @Valid @RequestBody RegisterRequest request) {
         User user = userService.register(request);
 
+        System.out.println("i'm executed");
+
         return ResponseEntity.status(201).build();
     }
 

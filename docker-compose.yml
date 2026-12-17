@@ -69,7 +69,6 @@ services:
     networks:
       - server-net
 
-
   ollama:
     image: ollama/ollama:latest
     container_name: ollama
@@ -83,7 +82,7 @@ services:
       timeout: 5s
       retries: 10      
     restart: unless-stopped
-
+    
   fastapi:
     build: ./ai
     container_name: fastapi

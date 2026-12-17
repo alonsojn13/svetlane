@@ -1,11 +1,13 @@
-import { Input } from '@/components/ui/input'
 
 function Home() {
+
+  
+
   return (
     <div>
-      
     
-    <Input type="text"></Input>
+    <h1>Welcome, ... </h1>
+
     </div>
   )
 }

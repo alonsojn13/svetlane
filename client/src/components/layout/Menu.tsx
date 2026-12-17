@@ -8,6 +8,8 @@ import spanishFlag from "../../../public/icons/spanish-flag.svg";
 
 function handleLogout() {}
 
+
+
 function Menu() {
   return (
       <details className="w-full ">
@@ -16,11 +18,11 @@ function Menu() {
         </summary>
 
         <ul
-          className="absolute backdrop-blur-md bg-black-300 text-secondary list-none w-full h-dvh text-xl 
+          className="absolute backdrop-blur-md bg-black/80 text-secondary list-none w-full h-dvh text-xl 
         flex flex-col gap-6 p-6"
         >
           <li>
-            <Link to="/feed">People</Link>
+            <Link to="/feed">Meet People</Link>
           </li>
           <li>
             <Link to="/contacts">Contacts</Link> {/* Chat*/}
