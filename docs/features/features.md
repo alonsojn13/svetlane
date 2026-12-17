@@ -11,8 +11,6 @@ Login
 
 # CONTACT
 
-# FEED
-
 # MODERATION
 
 # NOTIFICATION
@@ -25,3 +23,8 @@ Get all
 # SEARCH
 
 # USER
+
+# AI
+
+Sends posts automatically.
+Sends messages automatically.

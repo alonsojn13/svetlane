@@ -11,25 +11,31 @@ help: ## show available cmds
 # MySQL:      localhost:3306
 
 
-dev-up:
+dev:
 	$(DEV) up
 
+dev-infra: 
+	$(DEV) up -d db phpmyadmin ollama fastapi
+	@until $(DEV) exec -T ollama ollama list >/dev/null 2>&1; do sleep 2; done
+	@echo "Ollama is ready!"
+	$(DEV) exec ollama ollama pull qwen3.5:2b
+	
 dev-build:
 	$(DEV) up --build
 
 dev-down:
 	$(DEV) down
 
-dev-infra: ## up DB, phpMyAdmin
-	$(DEV) up -d db phpmyadmin
-	
 # ---------- PRODUCTION ----------
+
+prod:
+	$(DEV) up -d
+	@until $(DEV) exec -T ollama ollama list >/dev/null 2>&1; do sleep 2; done
+	@echo "Ollama is ready!"
+	$(DEV) exec ollama ollama pull qwen3.5:2b
 
 prod-update:
 	docker compose build server fastapi
-
-prod-up:
-	docker compose up
 
 prod-build:
 	docker compose up --build -d

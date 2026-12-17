@@ -97,7 +97,14 @@ public class SecurityConfig {
                                                                 "/api/v1/users/**")
                                                 .authenticated()
 
-                                                // FEED & POSTS
+                                                // AI
+                                                .requestMatchers(
+                                                                HttpMethod.GET,
+                                                                "/api/v1/posts/ai")
+                                                .permitAll()
+
+                                                
+                                                // POSTS
                                                 .requestMatchers(
                                                                 HttpMethod.GET,
                                                                 "/api/v1/posts/**")
@@ -107,9 +114,9 @@ public class SecurityConfig {
                                                                 HttpMethod.POST,
                                                                 "/api/v1/posts/**")
                                                 .authenticated()
+
                                                 // All doesn't matches will be blocked
 
-                                                
                                                 .anyRequest()
                                                 .denyAll()
 

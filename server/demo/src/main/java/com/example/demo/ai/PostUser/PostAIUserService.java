@@ -12,13 +12,14 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
 @Service
+// docker exec -it ollama ollama pull qwen3.5:2b
 public class PostAIUserService {
 
     public String createMessage() throws Exception {
 
         System.out.println("Executing AI request...");
 
-        String prompt = "Create message about an interesting fact about biotechnology, neurosciense, galaxy, or AI, choose whatever topic you want, max 150 characters, only text without special characters.";
+        String prompt = "Create message about an interesting fact about biotechnology, neurosciense, galaxy, or AI, choose whatever topic you want, max 80 characters, only text without special characters.";
         String json = "{\"prompt\":\"" + prompt + "\"}";
 
         HttpClient client = HttpClient.newBuilder()
@@ -27,7 +28,7 @@ public class PostAIUserService {
 
                 
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create("http://fastapi:8000/generate"))
+                .uri(URI.create("http://localhost:8000/generate"))
                 .header("Content-Type", "application/json")
                 .timeout(Duration.ofMinutes(5)) // a 2B model on CPU can be slow
                 .POST(HttpRequest.BodyPublishers.ofString(json))

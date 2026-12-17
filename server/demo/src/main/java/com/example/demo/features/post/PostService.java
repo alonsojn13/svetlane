@@ -1,11 +1,16 @@
 package com.example.demo.features.post;
 
+import com.example.demo.features.user.mapper.UserMapper;
+
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 import com.example.demo.features.post.dto.CreatePostRequest;
+import com.example.demo.features.post.dto.PostResponse;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.ai.PostUser.PostAIUserService;
@@ -17,21 +22,39 @@ import com.example.demo.shared.ApiException;
 @Service
 public class PostService {
 
+    private final UserMapper userMapper;
     private PostRepository postRepository;
     private PostAIUserService postAIUserService;
     private UserRepository userRepository;
 
     public PostService(PostRepository postRepository, PostAIUserService postAIUserService,
-            UserRepository userRepository) {
+            UserRepository userRepository, UserMapper userMapper) {
         this.postRepository = postRepository;
         this.postAIUserService = postAIUserService;
         this.userRepository = userRepository;
+        this.userMapper = userMapper;
     }
 
-    public List<Post> getPosts(){
-        System.out.println("obtenienod------------");
-        System.out.println(postRepository.findAll());
-        return postRepository.findAll();
+    public List<PostResponse> getPosts(){
+        List<Post> postsRaw = postRepository.findAll();
+
+        List<PostResponse> refinedPosts = new ArrayList<>();
+        
+        for(int i = 0; i < postsRaw.size(); i++){
+
+        PostResponse post = new PostResponse(
+
+        userMapper.toResponse(postsRaw.get(i).getUser()),
+        postsRaw.get(i).getContent(),
+        postsRaw.get(i).getTitle(),
+        postsRaw.get(i).getPhotoUrl(),
+        postsRaw.get(i).getCreatedAt());
+
+        refinedPosts.add(post);
+
+        }
+
+        return refinedPosts;
     }
 
     public Post createPost(
@@ -51,35 +74,37 @@ public class PostService {
         return postRepository.save(post);
     }
 
-        public Post findById(Long postId) {
+    public Post findById(Long postId) {
         return postRepository.findById(postId)
                 .orElseThrow(() -> new ApiException(
                         HttpStatus.NOT_FOUND,
-                        "Post not found"
-                ));
+                        "Post not found"));
     }
 
     // User has been previously authenticated by controller.
     public void deletePost(
             Long authenticatedUserId,
-            Long postId
-    ) {
+            Long postId) {
         Post post = findById(postId);
 
         if (!post.getUser().getId().equals(authenticatedUserId)) {
             throw new ApiException(
                     HttpStatus.FORBIDDEN,
-                    "You cannot delete this post"
-            );
+                    "You cannot delete this post");
         }
 
         postRepository.delete(post);
     }
 
-
-    
-
     // AI POST AS USER 1
+    // @Scheduled(fixedRate = 604800000) // each 1 week
+    /*
+     * 1 segundo = 1.000 ms
+     * 1 minuto = 60000 ms
+     * 1 hora = 3.600.000 ms
+     * 1 semana = 604800000 ms
+     */
+
     public void addPostAI() {
         try {
 
@@ -96,7 +121,7 @@ public class PostService {
             postRepository.save(post);
 
         } catch (Exception e) {
-            System.out.println(e);
+            e.printStackTrace();
         }
     }
 

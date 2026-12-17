@@ -17,7 +17,7 @@ class PromptRequest(BaseModel):
 
 @app.get("/healthcheck")
 async def home():
-    return {"status": "ok"}
+    return {"status": "Svetlane Up"}
 
 
 @app.post("/generate")
