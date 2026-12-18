@@ -106,7 +106,8 @@ CREATE TABLE friend_requests (
     id BIGINT NOT NULL AUTO_INCREMENT,
     sender_id BIGINT NOT NULL,
     receiver_id BIGINT NOT NULL,
-    
+
+
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT pk_friend_requests PRIMARY KEY (id),
@@ -121,8 +122,7 @@ CREATE TABLE friend_requests (
         REFERENCES users(id)
         ON DELETE CASCADE,
 
-    CONSTRAINT uq_friend_request_pair
-        UNIQUE (sender_id, receiver_id),
+
 
     CONSTRAINT chk_friend_requests_different_users /* avoid sends himself a friend request*/
         CHECK (sender_id <> receiver_id)
@@ -138,13 +138,22 @@ COLLATE=utf8mb4_0900_ai_ci;
 -- =========================================================
 
 CREATE TABLE contacts (
+
+    id BIGINT NOT NULL AUTO_INCREMENT,
+
     user_1_id BIGINT NOT NULL,
     user_2_id BIGINT NOT NULL,
 
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-    CONSTRAINT pk_contacts
-        PRIMARY KEY (user_1_id, user_2_id),
+    CONSTRAINT pk_contacts PRIMARY KEY (id),
+
+    CONSTRAINT uq_contacts_users
+        UNIQUE (user_1_id, user_2_id),
+
+    /* With this we ensure that (5,10) and (10,5) never can coexists in the table */
+    CONSTRAINT chk_contacts_order
+        CHECK (user_1_id < user_2_id),
 
     CONSTRAINT fk_contacts_user_1
         FOREIGN KEY (user_1_id)
@@ -156,9 +165,6 @@ CREATE TABLE contacts (
         REFERENCES users(id)
         ON DELETE CASCADE,
 
-    /* If we change order of sender/receiver we'll have 2 entries of the same friends, NO = 10 < 5 YES = 5 < 10  */
-    CONSTRAINT chk_contacts_order
-        CHECK (user_1_id < user_2_id),
 
     INDEX idx_contacts_user_2 (user_2_id)
 

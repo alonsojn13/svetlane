@@ -1,5 +1,7 @@
 package com.example.demo.features.social.friendRequest;
 
+import org.springframework.web.bind.annotation.DeleteMapping;
+
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
@@ -31,8 +33,7 @@ public class FriendRequestController {
                 .body(friendRequestService.getFriendRequestsSent(userId));
     }
 
-
-      @GetMapping("/received")
+    @GetMapping("/received")
     public ResponseEntity<?> getFriendRequestsReceived(Authentication authentication) {
         Long userId = currentUserId(authentication);
 
@@ -40,7 +41,6 @@ public class FriendRequestController {
                 .status(201)
                 .body(friendRequestService.getFriendRequestsReceived(userId));
     }
-
 
     @PostMapping("/{userIdReceiver}")
     public ResponseEntity<?> sendFriendRequest(
@@ -50,6 +50,30 @@ public class FriendRequestController {
 
         friendRequestService.sendFriendRequest(userIdSender, userIdReceiver);
         return ResponseEntity.status(201).build();
+    }
+
+    @PostMapping("/{requestId}/accept")
+    public ResponseEntity<Void> acceptFriendRequest(
+            Authentication authentication,
+            @PathVariable Long requestId) {
+
+        Long receiverId = currentUserId(authentication);
+
+        friendRequestService.acceptFriendRequest(requestId, receiverId);
+
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/{requestId}")
+    public ResponseEntity<Void> deleteFriendRequest(
+            Authentication authentication,
+            @PathVariable Long requestId) {
+
+        Long receiverId = currentUserId(authentication);
+
+        friendRequestService.deleteFriendRequest(requestId, receiverId);
+
+        return ResponseEntity.noContent().build();
     }
 
     // Automatically get ID.

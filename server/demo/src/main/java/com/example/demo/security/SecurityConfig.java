@@ -125,6 +125,11 @@ public class SecurityConfig {
                                                                 "/api/v1/friend-requests/**")
                                                 .authenticated()
 
+                                                .requestMatchers(
+                                                                HttpMethod.DELETE,
+                                                                "/api/v1/friend-requests/**")
+                                                .authenticated()
+
                                                 // All doesn't matches will be blocked
 
                                                 .anyRequest()

@@ -22,13 +22,13 @@ function useGenericDelete() {
         },
       });
 
-      const text = await response.text();
+      const text = await res.text();
       const result = text ? JSON.parse(text) : null;
 
-      if (!response.ok) {
+      if (!res.ok) {
         throw result || {
           message: "Request failed",
-          status: response.status,
+          status: res.status,
         };
       }
 

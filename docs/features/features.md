@@ -9,13 +9,28 @@ Login
 
 # CHAT
 
+
+Sends and receive messages.
+
+
 # CONTACTS
 
-Send friend request
+Send friend request (whe na user wants to sends another friend request, try to avoid 1 -2 and 2 - 1)
+See all friend requests 
+
+
+Accept friend requests
+Delete friend requests
+
+
+
+
+
 
 # MODERATION
 
 # NOTIFICATION
+
 
 # POST
 
@@ -29,4 +44,5 @@ Get all
 # AI
 
 Sends posts automatically.
+
 Sends messages to contacts automatically.
