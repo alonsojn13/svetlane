@@ -28,27 +28,20 @@ public class FriendRequestService {
 
     }
 
-    public List<FriendRequestsResponse> getFriendRequests(Long userId) {
+    public List<FriendRequestsResponse> getFriendRequestsSent(Long userId) {
 
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ApiException(
                         HttpStatus.NOT_FOUND,
                         "User not found"));
 
-        System.out.println("me mostraré " + friendRequestRepository.findAllBySenderId(user));
-
-        // Take friend request, after take both users and sent them.
-
         List<FriendRequest> friendRequests = friendRequestRepository.findAllBySenderId(user);
-
-        // We need to send id, created_at, refined user sender and user receiver
 
         List<FriendRequestsResponse> refinedFriendRequests = new ArrayList<>();
 
         for (int i = 0; i < friendRequests.size(); i++) {
 
-            // Transform raw receiver/sender into refined user sender/receiver with UserInfoResponse in mapper.
-            FriendRequestsResponse frr = friendRequestsMapper.toResponse(
+            FriendRequestsResponse frr = friendRequestsMapper.toResponseSender(
                    friendRequests.get(i)
             );
 
@@ -59,6 +52,33 @@ public class FriendRequestService {
         return refinedFriendRequests;
 
     }
+
+
+     public List<FriendRequestsResponse> getFriendRequestsReceived(Long userId) {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ApiException(
+                        HttpStatus.NOT_FOUND,
+                        "User not found"));
+
+        List<FriendRequest> friendRequests = friendRequestRepository.findAllByReceiverId(user);
+
+        List<FriendRequestsResponse> refinedFriendRequests = new ArrayList<>();
+
+        for (int i = 0; i < friendRequests.size(); i++) {
+
+            FriendRequestsResponse frr = friendRequestsMapper.toResponseReceiver(
+                   friendRequests.get(i)
+            );
+
+            refinedFriendRequests.add(frr);
+
+        }
+
+        return refinedFriendRequests;
+
+    }
+
 
     public void sendFriendRequest(Long userIdSender, Long userIdReceiver) {
 

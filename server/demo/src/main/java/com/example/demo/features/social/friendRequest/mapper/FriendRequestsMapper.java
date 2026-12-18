@@ -14,18 +14,24 @@ public class FriendRequestsMapper {
         // Reuse usermapper because we want to show refined user data.
         private final UserMapper userMapper;
 
-        public FriendRequestsMapper(UserMapper userMapper){
+        public FriendRequestsMapper(UserMapper userMapper) {
                 this.userMapper = userMapper;
         }
 
-        public FriendRequestsResponse toResponse(FriendRequest fr) {
-                
-        return new FriendRequestsResponse(
-                fr.getId(),
-                userMapper.toResponse(fr.getSenderId()), 
-                userMapper.toResponse(fr.getReceiverId()), 
-                fr.getCreatedAt()
-        );
-    }
+        public FriendRequestsResponse toResponseSender(FriendRequest fr) {
+
+                return new FriendRequestsResponse(
+                                fr.getId(),
+                                userMapper.toResponse(fr.getReceiverId()),
+                                fr.getCreatedAt());
+        }
+
+        public FriendRequestsResponse toResponseReceiver(FriendRequest fr) {
+
+                return new FriendRequestsResponse(
+                                fr.getId(),
+                                userMapper.toResponse(fr.getSenderId()),
+                                fr.getCreatedAt());
+        }
 
 }

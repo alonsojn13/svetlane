@@ -22,14 +22,25 @@ public class FriendRequestController {
         this.friendRequestService = friendRequestService;
     }
 
-    @GetMapping
-    public ResponseEntity<?> getFriendRequests(Authentication authentication) {
+    @GetMapping("/sent")
+    public ResponseEntity<?> getFriendRequestsSent(Authentication authentication) {
         Long userId = currentUserId(authentication);
 
         return ResponseEntity
                 .status(201)
-                .body(friendRequestService.getFriendRequests(userId));
+                .body(friendRequestService.getFriendRequestsSent(userId));
     }
+
+
+      @GetMapping("/received")
+    public ResponseEntity<?> getFriendRequestsReceived(Authentication authentication) {
+        Long userId = currentUserId(authentication);
+
+        return ResponseEntity
+                .status(201)
+                .body(friendRequestService.getFriendRequestsReceived(userId));
+    }
+
 
     @PostMapping("/{userIdReceiver}")
     public ResponseEntity<?> sendFriendRequest(

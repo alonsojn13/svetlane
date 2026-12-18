@@ -14,19 +14,21 @@ function Mailbox() {
   const token = localStorage.getItem("token");
   const decoded = token ? jwtDecode(token) : null;
 
-  const userId = decoded?.sub;
-
-  const { data: dataFriendRequests, loading, error, getItem } = useGenericGet();
+  const { data: frSent, loading: frSentLoading, error: frSentError, getItem: getFRSent } = useGenericGet();
+  const { data: frReceived, loading: frReceivedLoading, error: frReceivedError, getItem: getFRReceived } = useGenericGet();
 
   useEffect(() => {
-    getItem("/friend-requests");
+    getFRSent("/friend-requests/sent");
+    getFRReceived("/friend-requests/received")
   }, []);
 
-  if (dataFriendRequests) {
-    console.log(dataFriendRequests);
-    console.log("usuario que envia" + dataFriendRequests[0].userReceiver.id);
+  if(frSent){
+    console.log(frSent);
+    console.log(frReceived);
   }
-  console.log("yo mismo " + userId);
+
+
+
 
   return (
     <div className="p-20 text-center flex flex-col justify-center">
@@ -35,58 +37,42 @@ function Mailbox() {
         <button onClick={() => setStep(2)}>Sent</button>
       </section>
 
-      {/* 
-Alonso sent 1 friend request and receive 1 friend request:
-
-Received:
-as a receiver will be associated with receiver and we'll show other people in UI. (sender)
-
-Sender:
-as a sender will be associated with sender and we'll show other people in UI. (receiver) 
-
-Si es recibidor, muestra lo demas
-
-Si es enviador muestra lo demas, el que lo recibio.
-
-*/}
 
       {step == 1 && (
         <section>
           <h1>Received</h1>
-          {dataFriendRequests &&
-            dataFriendRequests.map((fr, index) => {
+          {frReceived &&
+            frReceived.map((fr, index) => {
               return (
                 <section>
-                  {fr.userSender.id == userId && (
                     <article>
-                      <img src={fr.userReceiver.avatarUrl} alt="" />
+                      <img src={fr.user.avatarUrl} alt="" />
 
                       <span>
-                        {fr.userReceiver.name} {fr.userReceiver.lastname}{" "}
+                        {fr.user.name} {fr.user.lastname}{" "}
                       </span>
                     </article>
-                  )}
                 </section>
               );
             })}
-        </section>
+        </section>  
       )}
+                
+
       {step == 2 && (
         <section>
           <h1>Sent</h1>
-          {dataFriendRequests &&
-            dataFriendRequests.map((fr, index) => {
+          {frSent &&
+            frSent.map((fr, index) => {
               return (
                 <section>
-                  {fr.userReceiver.id !== userId && (
                     <article>
-                      <img src={fr.userReceiver.avatarUrl} alt="" />
+                      <img src={fr.user.avatarUrl} alt="" />
 
                       <span>
-                        {fr.userReceiver.name} {fr.userReceiver.lastname}{" "}
+                        {fr.user.name} {fr.user.lastname}{" "}
                       </span>
                     </article>
-                  )}
                 </section>
               );
             })}

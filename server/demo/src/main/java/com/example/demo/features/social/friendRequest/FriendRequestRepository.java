@@ -9,4 +9,7 @@ import com.example.demo.features.social.user.User;
 public interface FriendRequestRepository extends JpaRepository<FriendRequest, Long> {
         List<FriendRequest> findAllBySenderId(User userId);
 
+        List<FriendRequest> findAllByReceiverId(User userId);
+
+
 }

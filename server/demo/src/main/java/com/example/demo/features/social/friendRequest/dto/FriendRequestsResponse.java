@@ -7,8 +7,7 @@ import com.example.demo.features.social.user.dto.UserInfoResponse;
 
 public record FriendRequestsResponse(
     Long id,
-    UserInfoResponse userSender,
-    UserInfoResponse userReceiver,
+    UserInfoResponse user,
     Instant createdAt
 ) {
     
