@@ -1,5 +1,7 @@
 package com.example.demo.features.social.friendRequest;
 
+import java.util.List;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -7,6 +9,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.example.demo.features.social.friendRequest.dto.FriendRequestsResponse;
 
 @RestController
 @RequestMapping("/api/v1/friend-requests")
@@ -19,11 +23,12 @@ public class FriendRequestController {
     }
 
     @GetMapping
-    public String getFriendRequests(Authentication authentication) {
+    public ResponseEntity<?> getFriendRequests(Authentication authentication) {
         Long userId = currentUserId(authentication);
-        friendRequestService.getFriendRequests(userId);
 
-        return new String();
+        return ResponseEntity
+                .status(201)
+                .body(friendRequestService.getFriendRequests(userId));
     }
 
     @PostMapping("/{userIdReceiver}")

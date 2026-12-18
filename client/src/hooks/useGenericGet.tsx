@@ -24,7 +24,6 @@ function useGenericGet() {
 
       const result = await response.json();
 
-      console.log(result)
       if (!response.ok) {
         throw result || { message: "Request failed", status: response.status}
       }

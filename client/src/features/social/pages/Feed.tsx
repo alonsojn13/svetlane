@@ -80,7 +80,7 @@ if (error) {
   return (
     <section>
       <h1>Post something.</h1>
-      {/* 
+      
       <form onSubmit={handlePostSubmit(sendPost)} className="mb-3 z-55">
         <Card>
           <CardHeader>
@@ -122,7 +122,7 @@ if (error) {
           </CardFooter>
         </Card>
       </form>
-*/}
+
       {dataPosts &&
         dataPosts.map((post, index) => (
           <article key={index}>

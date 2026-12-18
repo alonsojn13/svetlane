@@ -106,9 +106,7 @@ CREATE TABLE friend_requests (
     id BIGINT NOT NULL AUTO_INCREMENT,
     sender_id BIGINT NOT NULL,
     receiver_id BIGINT NOT NULL,
-
-    status VARCHAR(30) NOT NULL DEFAULT 'PENDING',
-
+    
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT pk_friend_requests PRIMARY KEY (id),
@@ -126,11 +124,9 @@ CREATE TABLE friend_requests (
     CONSTRAINT uq_friend_request_pair
         UNIQUE (sender_id, receiver_id),
 
-    CONSTRAINT chk_friend_request_status
-        CHECK (status IN ('PENDING', 'ACCEPTED', 'REJECTED')),
+    CONSTRAINT chk_friend_requests_different_users /* avoid sends himself a friend request*/
+        CHECK (sender_id <> receiver_id)
 
-    INDEX idx_friend_requests_receiver_status
-        (receiver_id, status)
 
 ) ENGINE=InnoDB
 DEFAULT CHARSET=utf8mb4
@@ -159,6 +155,10 @@ CREATE TABLE contacts (
         FOREIGN KEY (user_2_id)
         REFERENCES users(id)
         ON DELETE CASCADE,
+
+    /* If we change order of sender/receiver we'll have 2 entries of the same friends, NO = 10 < 5 YES = 5 < 10  */
+    CONSTRAINT chk_contacts_order
+        CHECK (user_1_id < user_2_id),
 
     INDEX idx_contacts_user_2 (user_2_id)
 
@@ -209,7 +209,7 @@ CREATE TABLE posts (
 
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-    photo_url TEXT NOT NULL,
+    photo_url TEXT NULL,
 
     CONSTRAINT pk_posts PRIMARY KEY (id),
 
@@ -286,6 +286,10 @@ CREATE TABLE chats (
 
     CONSTRAINT uq_chats_users
         UNIQUE (user_1_id, user_2_id),
+
+/* Avoid duplicated conversations, check to values are not equals. */
+        CONSTRAINT chk_chats_different_users
+    CHECK (user_1_id <> user_2_id),
 
     INDEX idx_chats_user_2 (user_2_id)
 

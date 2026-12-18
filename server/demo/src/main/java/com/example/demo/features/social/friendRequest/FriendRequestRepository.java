@@ -4,8 +4,9 @@ import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import com.example.demo.features.social.user.User;
+
 public interface FriendRequestRepository extends JpaRepository<FriendRequest, Long> {
-    
-        List<FriendRequest> findAllBySenderId(Long userId);
+        List<FriendRequest> findAllBySenderId(User userId);
 
 }
