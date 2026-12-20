@@ -75,7 +75,7 @@ public class SecurityConfig {
                                                 // Mandatory, because navigator sends a previous request
                                                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
-                                                // ---- AUTH
+                                                // ---- AUTH |----------------
                                                 .requestMatchers(
                                                                 HttpMethod.GET,
                                                                 "/api/v1/auth/**")
@@ -86,7 +86,9 @@ public class SecurityConfig {
                                                                 "/api/v1/auth/**")
                                                 .permitAll()
 
-                                                // ---- USERS
+                                                
+
+                                                // ---- USERS |----------------
                                                 .requestMatchers(
                                                                 HttpMethod.GET,
                                                                 "/api/v1/users/**")
@@ -97,13 +99,13 @@ public class SecurityConfig {
                                                                 "/api/v1/users/**")
                                                 .authenticated()
 
-                                                // ---- AI
+                                                // ---- AI |----------------
                                                 .requestMatchers(
                                                                 HttpMethod.GET,
                                                                 "/api/v1/posts/ai")
                                                 .permitAll()
 
-                                                // ---- POSTS
+                                                // ---- POSTS |----------------
                                                 .requestMatchers(
                                                                 HttpMethod.GET,
                                                                 "/api/v1/posts/**")
@@ -114,7 +116,7 @@ public class SecurityConfig {
                                                                 "/api/v1/posts/**")
                                                 .authenticated()
 
-                                                // ---- FRIEND REQUESTS
+                                                // ---- FRIEND REQUESTS |----------------
                                                 .requestMatchers(
                                                                 HttpMethod.GET,
                                                                 "/api/v1/friend-requests/**")
@@ -128,6 +130,12 @@ public class SecurityConfig {
                                                 .requestMatchers(
                                                                 HttpMethod.DELETE,
                                                                 "/api/v1/friend-requests/**")
+                                                .authenticated()
+ 
+                                                // ---- CONTACTS |----------------
+                                                .requestMatchers(
+                                                                HttpMethod.GET,
+                                                                "/api/v1/contacts")
                                                 .authenticated()
 
                                                 // All doesn't matches will be blocked

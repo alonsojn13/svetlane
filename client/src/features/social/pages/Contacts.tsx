@@ -1,44 +1,50 @@
-import { useState } from "react";
+import { useEffect } from "react";
+import useGenericGet from "@/hooks/useGenericGet";
 
-function Chat() {
-  const [step, setStep] = useState(1);
+function Contacts() {
+  const {
+    data: contacts,
+    loading,
+    error,
+    getItem,
+  } = useGenericGet();
+
+  useEffect(() => {
+    getItem("/contacts");
+  }, []);
+
+  if (loading) {
+    return <p>Loading contacts...</p>;
+  }
+
+  if (error) {
+    return <p>Could not load contacts.</p>;
+  }
 
   return (
-    <div>
-      <section>
-        <button onClick={() => setStep(1)}>Contacts</button>
-      </section>
+    <section>
+      <h1>Contacts</h1>
 
-      {step == 1 && (
-        <section>
-          <h1>Contacts</h1>
+      {contacts && contacts.length === 0 && (
+        <p>You do not have contacts yet.</p>
+      )}
 
-          <article onClick={() => setStep(2)}>
-            <h2>
-              Alonso Nuñez <img src="" alt="" />
-            </h2>
+      {contacts &&
+        contacts.map((contact) => (
+          <article key={contact.id}>
+            <img
+              src={contact.avatarUrl}
+              alt={`${contact.name} avatar`}
+              className="h-10"
+            />
+
+            <span>
+              {contact.name} {contact.lastname}
+            </span>
           </article>
-        </section>
-      )}
-
-      {step == 2 && (
-        <section>
-          <header>
-            <img src="" alt="" onClick={() => setStep(1)} /> {/* back */}
-            <article>
-              <img src="" alt="" />
-              <h2>
-                Alonso Nuñez <img src="" alt="" />
-              </h2>
-            </article>
-          </header>
-
-          <Chat/>          
-
-        </section>
-      )}
-    </div>
+        ))}
+    </section>
   );
 }
 
-export default Chat;
+export default Contacts;

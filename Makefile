@@ -14,15 +14,17 @@ help: ## show available cmds
 dev:
 	$(DEV) up
 
-dev-infra: 
-	$(DEV) up -d db phpmyadmin ollama fastapi
+dev-half: 
+	$(DEV) up -d db phpmyadmin
 
-	
 dev-build:
 	$(DEV) up --build
 
 dev-down:
 	$(DEV) down
+
+dev-down-db:
+	$(DEV) down -v db
 
 # ---------- PRODUCTION ----------
 

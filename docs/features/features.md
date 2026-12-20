@@ -15,14 +15,12 @@ Sends and receive messages.
 
 # CONTACTS
 
-Send friend request (whe na user wants to sends another friend request, try to avoid 1 -2 and 2 - 1)
-See all friend requests 
-
-
+Send friend request
+List friend requests 
 Accept friend requests
 Delete friend requests
 
-
+List contacts
 
 
 

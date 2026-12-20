@@ -38,4 +38,13 @@ public class Contact {
             this.user2 = userA;
         }
     }
+
+        public User getUser1() {
+        return user1;
+    }
+
+    public User getUser2() {
+        return user2;
+    }
+
 }
