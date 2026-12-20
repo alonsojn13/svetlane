@@ -15,9 +15,6 @@ function Home() {
       getItem("/users/" + id);
     }
   }, []);
-  useEffect(() => {
-    console.log("DATA:", data);
-  }, [data]);
 
   return (
     <div className="m-4">

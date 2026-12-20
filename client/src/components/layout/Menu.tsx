@@ -4,15 +4,19 @@ import arrowDown from "../../../public/icons/arrow-down.svg";
 import home from "../../../public/icons/home.svg";
 import logout from "../../../public/icons/logout.svg";
 import config from "../../../public/icons/config.svg";
-import spanishFlag from "../../../public/icons/spanish-flag.svg";
+import useGenericGet from "@/hooks/useGenericGet";
+import { jwtDecode } from "jwt-decode";
+import { useEffect } from "react";
 
 function handleLogout() {}
 
 
-
 function Menu() {
+
+
+  
   return (
-      <details className="w-full ">
+      <details className="w-full z-10">
         <summary className="p-4 list-none">
           <img src={hamMenu} alt="" className="h-8" />
         </summary>
@@ -78,7 +82,7 @@ function Menu() {
               </li>
               <li>
                 <Link to="/available-languages">
-                  <img src={spanishFlag} alt="" className="h-6" />
+                  <img src='/icons/sp-flag.svg' alt="" className="h-6" />
                 </Link>
               </li>
              

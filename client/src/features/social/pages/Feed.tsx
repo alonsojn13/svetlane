@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import useGenericPost from "@/hooks/useGenericPost";
+import Menu from "@/components/layout/Menu";
 
 const token = localStorage.getItem("token");
 const decoded = token ? jwtDecode(token) : null;
@@ -25,7 +26,6 @@ const id = decoded?.sub;
 
 // work with dates.
 const date = new Date("2026-12-17T16:10:06Z");
-
 
 function Feed() {
   const { data: dataPosts, loading, error, getItem } = useGenericGet();
@@ -74,13 +74,22 @@ if (error) {
 */
 
   function sendFriendRequest(userId) {
-    addItem("/friend-requests/" + userId,{});
+    addItem("/friend-requests/" + userId, {});
   }
+
+  // WORDS STYLES:
 
   return (
     <section>
+      <div className="absolute z-20 invert opacity-40 w-full">
+        <Menu />
+      </div>
+      {/* 
       <h1>Post something.</h1>
-      
+      */}
+
+      {/* 
+
       <form onSubmit={handlePostSubmit(sendPost)} className="mb-3 z-55">
         <Card>
           <CardHeader>
@@ -122,19 +131,110 @@ if (error) {
           </CardFooter>
         </Card>
       </form>
+*/}
 
-      {dataPosts &&
-        dataPosts.map((post, index) => (
-          <article key={index}>
-            <img src={post.user.avatarUrl} alt="" className="h-10" />
-            {post.user.name} {post.user.lastname}
-            <h1>{post.title}</h1>
-            <h1>{post.content}</h1>
-            <button onClick={() => sendFriendRequest(post.user.id)}>
-              friend request
-            </button>
-          </article>
-        ))}
+      <div className="h-screen w-full overflow-y-scroll snap-y snap-mandatory">
+        {dataPosts &&
+          dataPosts.map((post, index) => {
+            // Split content into words
+            const words = post.content.split(" ");
+
+            // Find the middle word
+            const middle = Math.floor(words.length / 2);
+
+            // Separate both halves
+            const firstHalf = words.slice(0, middle).join(" ");
+            const secondHalf = words.slice(middle).join(" ");
+
+            return (
+              <article
+                key={index}
+                className="h-screen w-full px-2 snap-start snap-always text-background"
+              >
+                <section className="relative overflow-hidden h-full p-4 flex flex-col justify-between bg-black/60">
+                  <div>
+                    <img
+                      src="/posts_img/1.png"
+                      alt=""
+                      className="absolute inset-0 -z-10 w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-col items-center gap-3 text-center pb-10">
+                    <div className="flex items-center gap-3">
+                      <img src="/icons/france.png" alt="" className="h-8 w-8" />
+                      <img src="/icons/uk.png" alt="" className="h-8 w-8 " />
+
+                      <img
+                        src="/icons/sp-flag.svg"
+                        alt=""
+                        className="h-8 w-8"
+                      />
+                    </div>
+                    <p className="text-2xl font-bold tracking-tighter text-center">
+                      <span className="text-white/70">{firstHalf} </span>
+                      <span className="text-white/50">{secondHalf}</span>
+                    </p>
+
+                    <p className="flex gap-1 opacity-90 border-t-1 p-2 px-4">
+                      <span className="flex gap-1 items-center">
+                        {post.user.name} {post.user.lastname}{" "}
+                        <img
+                          src="/icons/location.svg"
+                          alt=""
+                          className="h-4 w-4 invert"
+                        />
+                      </span>
+                      <span>Venezuela</span>
+                    </p>
+                    {/* actions */}
+                    <div className="flex gap-4">
+                      <button
+                        className="glass-card"
+                        onClick={() => sendFriendRequest(post.user.id)}
+                      >
+                        <img
+                          src="/icons/deny.svg"
+                          alt=""
+                          className="h-10 w-20 p-2 invert"
+                        />
+                      </button>
+
+                      
+
+                      <button
+                        className="glass-card"
+                        onClick={() => sendFriendRequest(post.user.id)}
+                      >
+                        <img
+                          src="/icons/add-user.svg"
+                          alt=""
+                          className="h-10 w-30 p-2 invert"
+                        />
+                      </button>
+                    </div>
+                    {/* 
+                    <button
+                      className="glass-card"
+                      onClick={() => sendFriendRequest(post.user.id)}
+                    >
+                      <img
+                        src="/icons/add-user.svg"
+                        alt=""
+                        className="h-10 w-10 p-2 invert"
+                      />
+                    </button>
+                    <img
+                      src="/icons/deny.svg"
+                      alt=""
+                      className="glass-card h-10 w-10 p-2 invert"
+                    />
+                    */}
+                  </div>
+                </section>
+              </article>
+            );
+          })}
+      </div>
     </section>
   );
 }

@@ -1,15 +1,33 @@
+import { useEffect } from "react";
 import Menu from "./Menu";
+import { jwtDecode } from "jwt-decode";
+import useGenericGet from "@/hooks/useGenericGet";
 
 function SiteHeader() {
-  return (
-    <header className="">
-        <Menu />
+  const { data, error, loading, getItem } = useGenericGet();
 
-{/* 
-          <Link to="/user/">
-            <img src={spanishFlag} alt="" className="h-6" />
-          </Link>
-*/}
+  const token = localStorage.getItem("token");
+  const decoded = token ? jwtDecode(token) : null;
+
+  const id = decoded?.sub;
+
+  useEffect(() => {
+    if (id) {
+      getItem("/users/" + id);
+    }
+  }, []);
+  useEffect(() => {
+    console.log("DATA:", data);
+  }, [data]);
+
+  return (
+    <header className="absolute flex">
+      <Menu />
+
+      <div className="p-4">
+
+      {data && <img src={data.avatarUrl} alt="" className="h-10 w-10 object-cover" />}
+      </div>
     </header>
   );
 }

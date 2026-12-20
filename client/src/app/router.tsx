@@ -33,7 +33,6 @@ export const router = createBrowserRouter([
       {
         /* Social Media */
       },
-      { path: "/feed", element: <Feed /> },
       { path: "/contacts", element: <Contacts /> },
       { path: "/mailbox", element: <Mailbox /> },
 
@@ -49,6 +48,7 @@ export const router = createBrowserRouter([
 
     ],
   },
+      { path: "/feed", element: <Feed /> },
 
   {
     // Pages without Layout.
