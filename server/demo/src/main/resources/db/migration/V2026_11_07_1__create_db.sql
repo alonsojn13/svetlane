@@ -297,6 +297,9 @@ CREATE TABLE chats (
         CONSTRAINT chk_chats_different_users
     CHECK (user_1_id <> user_2_id),
 
+    CONSTRAINT chk_chats_order
+    CHECK (user_1_id < user_2_id),
+
     INDEX idx_chats_user_2 (user_2_id)
 
 ) ENGINE=InnoDB

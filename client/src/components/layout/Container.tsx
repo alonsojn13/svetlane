@@ -1,8 +1,8 @@
 import {cn} from '@/lib/utils';
 
+export function Container({...props}: React.ComponentProps<"div">){
 
-
-export function Container({ className, ...props}: React.ComponentProps<"div">){
-
-    return <div className={cn("mx-auto w-full", className)} {...props}></div>
+    return <div {...props}></div>
+    
 }
+

@@ -86,8 +86,6 @@ public class SecurityConfig {
                                                                 "/api/v1/auth/**")
                                                 .permitAll()
 
-                                                
-
                                                 // ---- USERS |----------------
                                                 .requestMatchers(
                                                                 HttpMethod.GET,
@@ -131,11 +129,33 @@ public class SecurityConfig {
                                                                 HttpMethod.DELETE,
                                                                 "/api/v1/friend-requests/**")
                                                 .authenticated()
- 
+
                                                 // ---- CONTACTS |----------------
                                                 .requestMatchers(
                                                                 HttpMethod.GET,
                                                                 "/api/v1/contacts")
+                                                .authenticated()
+
+                                                // ---- CHAT & MESSAGES |----------------
+
+                                                .requestMatchers(
+                                                                HttpMethod.GET,
+                                                                "/api/v1/chat/**")
+                                                .authenticated()
+
+                                                .requestMatchers(
+                                                                HttpMethod.POST,
+                                                                "/api/v1/chat/**")
+                                                .authenticated()
+
+                                                .requestMatchers(
+                                                                HttpMethod.GET,
+                                                                "/api/v1/messages/**")
+                                                .authenticated()
+
+                                                .requestMatchers(
+                                                                HttpMethod.POST,
+                                                                "/api/v1/messages/**")
                                                 .authenticated()
 
                                                 // All doesn't matches will be blocked
