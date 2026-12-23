@@ -23,13 +23,13 @@ function Menu() {
 
         <ul
           className="absolute backdrop-blur-md bg-black/80 text-secondary list-none w-full h-dvh text-xl 
-        flex flex-col gap-8 p-8"
+        flex flex-col gap-8 p-8 tracking-tighter font-light"
         >
           <li>
             <Link to="/feed">Meet People</Link>
           </li>
           <li>
-            <Link to="/contacts">Contacts</Link> {/* Chat*/}
+            <Link to="/contacts">Friends</Link> {/* Chat*/}
           </li>
           <li>
             <Link to="/mailbox">Mailbox</Link>

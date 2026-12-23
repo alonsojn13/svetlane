@@ -149,7 +149,7 @@ if (error) {
             return (
               <article
                 key={index}
-                className="h-full w-full snap-start snap-always text-background relative flex flex-col justify-between overflow-hidden bg-black/60 pt-10 pb-10"
+                className="h-full w-full snap-start snap-always text-background relative flex flex-col justify-between overflow-hidden bg-black/60 pt-10 pb-10 "
               >
                 <div>
                   <img
@@ -193,9 +193,10 @@ if (error) {
                       <span className="text-white/50">{secondHalf}</span>
                     </p>
 
+                  {/* Depends of the hour of the user if connects, point in green will be on for 1 hour more.*/}
                     <p className="flex gap-1 opacity-90 border-t-1 p-2 px-4">
                       <span className="flex gap-1 items-center">
-                        {post.user.name} {post.user.lastname}{" "}
+                       <span className="">•</span> {post.user.name} {post.user.lastname}{" "}
                         <img
                           src="/icons/location.svg"
                           alt=""

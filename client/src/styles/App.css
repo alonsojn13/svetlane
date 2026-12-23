@@ -187,3 +187,39 @@
   overflow: hidden;
   padding:8px;
 }
+
+
+.gradient {
+    background: linear-gradient(30deg, #e0e0e0, #e0e0e0, #a4a4a4, #e0e0e0, #e0e0e0);
+    background-size: 100% 100%;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+}
+
+.gradient-black-bg {
+    background: linear-gradient(60deg, #2d2d2d, #2d2d2d, #a3a3a3, #2d2d2d, #2d2d2d);
+    background-size: 100% 100%;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+}
+
+.gradient-animated {
+    background: linear-gradient(30deg, #f4f4f4, #f4f4f4, #646464, #f4f4f4, #f4f4f4);
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    animation: moveGradient 12s linear infinite;
+}
+
+@keyframes moveGradient {
+    0% {
+        background-position: 200% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
