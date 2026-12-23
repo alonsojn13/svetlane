@@ -149,27 +149,45 @@ if (error) {
             return (
               <article
                 key={index}
-                className="h-screen w-full px-2 snap-start snap-always text-background"
+                className="h-full w-full snap-start snap-always text-background relative flex flex-col justify-between overflow-hidden bg-black/60 pt-10 pb-10"
               >
-                <section className="relative overflow-hidden h-full p-4 flex flex-col justify-between bg-black/60">
-                  <div>
-                    <img
-                      src="/posts_img/1.png"
-                      alt=""
-                      className="absolute inset-0 -z-10 w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="flex flex-col items-center gap-3 text-center pb-10">
+                <div>
+                  <img
+                    src="/posts_img/2.jpeg"
+                    alt=""
+                    className="absolute inset-0 -z-10 w-full h-full object-cover"
+                  />
+                  <section className="flex flex-col justify-center items-center gap-2 text-sm mt-10">
+                    <div className="flex gap-2">
+                      <span className="glass-card-2 border border-white/10">Workout</span>
+                      <span className="glass-card-2 border border-white/10">Developer</span>
+                      <span className="glass-card-2 border border-white/10">Design</span>
+                    </div>
+                    <div className="flex gap-2 mb-3">
+                      <span className="glass-card-2 border border-white/10">Jewelry</span>
+                      <span className="glass-card-2 border border-white/10">Archery</span>
+                    </div>
+                  <section className="flex items-center gap-2 text-white/60">
+                    <img src="/icons/moon.svg" alt="" className="invert w-4 h-4 opacity-60" />
+                    <span>22:13</span>
+                  </section>
+                  </section>
+
+                </div>
+
+                <div>
+                  <section className="flex flex-col items-center gap-3 text-center">
                     <div className="flex items-center gap-3">
-                      <img src="/icons/france.png" alt="" className="h-8 w-8" />
-                      <img src="/icons/uk.png" alt="" className="h-8 w-8 " />
+                      <img src="/icons/france.png" alt="" className="h-7 w-8" />
+                      <img src="/icons/uk.png" alt="" className="h-7 w-8" />
 
                       <img
                         src="/icons/sp-flag.svg"
                         alt=""
-                        className="h-8 w-8"
+                        className="h-7 w-8"
                       />
                     </div>
+
                     <p className="text-2xl font-bold tracking-tighter text-center">
                       <span className="text-white/70">{firstHalf} </span>
                       <span className="text-white/50">{secondHalf}</span>
@@ -181,37 +199,12 @@ if (error) {
                         <img
                           src="/icons/location.svg"
                           alt=""
-                          className="h-4 w-4 invert"
+                          className="h-3 w-3 invert"
                         />
                       </span>
                       <span>Venezuela</span>
                     </p>
-                    {/* actions */}
-                    <div className="flex gap-4">
-                      <button
-                        className="glass-card"
-                        onClick={() => sendFriendRequest(post.user.id)}
-                      >
-                        <img
-                          src="/icons/deny.svg"
-                          alt=""
-                          className="h-10 w-20 p-2 invert"
-                        />
-                      </button>
 
-                      
-
-                      <button
-                        className="glass-card"
-                        onClick={() => sendFriendRequest(post.user.id)}
-                      >
-                        <img
-                          src="/icons/add-user.svg"
-                          alt=""
-                          className="h-10 w-30 p-2 invert"
-                        />
-                      </button>
-                    </div>
                     {/* 
                     <button
                       className="glass-card"
@@ -229,8 +222,34 @@ if (error) {
                       className="glass-card h-10 w-10 p-2 invert"
                     />
                     */}
+                  </section>
+                  <div className="flex gap-4 p-4">
+                    <button
+                      className="glass-card flex flex-1 items-center justify-center bg-white/10 py-1"
+                      onClick={() => sendFriendRequest(post.user.id)}
+                    >
+                      <img
+                        src="/icons/deny.svg"
+                        alt=""
+                        className="h-10 p-2 invert"
+                      />
+                    </button>
+
+                    <button
+                      className="glass-card flex flex-1 items-center justify-center bg-white/20 py-1"
+                      onClick={() => sendFriendRequest(post.user.id)}
+                    >
+                      <span className="flex items-center">
+                        Send{" "}
+                        <img
+                          src="/icons/add-user.svg"
+                          alt=""
+                          className="h-10 p-2 invert"
+                        />
+                      </span>
+                    </button>
                   </div>
-                </section>
+                </div>
               </article>
             );
           })}
