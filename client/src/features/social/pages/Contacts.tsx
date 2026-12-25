@@ -83,6 +83,8 @@ Subtract the result from your original number
     return "short";
   }
 
+  /* sss*/
+
   function showCard(contact, index) {
     return (
       <article
