@@ -97,7 +97,6 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
-
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
@@ -165,61 +164,114 @@
 }
   */
 
-
-
-  .glass-card {
-  color:rgb(220, 220, 220,0.8);
+.glass-card {
+  color: rgb(220, 220, 220, 0.8);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
   position: relative;
   overflow: hidden;
-  border:1px solid rgba(255, 255, 255, 0.1); 
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-
-
-  .glass-card-2 {
+.glass-card-2 {
   background: rgba(255, 255, 255, 0.05);
-  color:rgb(220, 220, 220,0.8);
+  color: rgb(220, 220, 220, 0.8);
   backdrop-filter: blur(50px);
   -webkit-backdrop-filter: blur(50px);
   position: relative;
   overflow: hidden;
-  padding:8px;
+  padding: 8px;
 }
 
+.glass-card-3 {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(42, 42, 42, 0.8);
+  backdrop-filter: blur(50px);
+  -webkit-backdrop-filter: blur(50px);
+  position: relative;
+  overflow: hidden;
+  padding: 8px;
+}
 
 .gradient {
-    background: linear-gradient(30deg, #e0e0e0, #e0e0e0, #a4a4a4, #e0e0e0, #e0e0e0);
-    background-size: 100% 100%;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    -webkit-background-clip: text;
+  background: linear-gradient(
+    30deg,
+    #e0e0e0,
+    #e0e0e0,
+    #a4a4a4,
+    #e0e0e0,
+    #e0e0e0
+  );
+  background-size: 100% 100%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
 }
 
 .gradient-black-bg {
-    background: linear-gradient(60deg, #2d2d2d, #2d2d2d, #a3a3a3, #2d2d2d, #2d2d2d);
-    background-size: 100% 100%;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    -webkit-background-clip: text;
+  background: linear-gradient(
+    60deg,
+    #2d2d2d,
+    #2d2d2d,
+    #a3a3a3,
+    #2d2d2d,
+    #2d2d2d
+  );
+  background-size: 100% 100%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
 }
 
 .gradient-animated {
-    background: linear-gradient(30deg, #f4f4f4, #f4f4f4, #646464, #f4f4f4, #f4f4f4);
-    background-size: 200% 100%;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    -webkit-background-clip: text;
-    animation: moveGradient 12s linear infinite;
+  background: linear-gradient(
+    30deg,
+    #f4f4f4,
+    #f4f4f4,
+    #646464,
+    #f4f4f4,
+    #f4f4f4
+  );
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  animation: moveGradient 12s linear infinite;
 }
 
 @keyframes moveGradient {
-    0% {
-        background-position: 200% 50%;
-    }
+  0% {
+    background-position: 200% 50%;
+  }
 
-    100% {
-        background-position: 0% 50%;
-    }
+  100% {
+    background-position: 0% 50%;
+  }
 }
+
+/* Contacts Grid */
+.columns {
+  display: flex;
+  gap: 10px;
+}
+
+.column {
+  flex: 1; /* both columns have the same width */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.large {
+  height: 280px;
+}
+.short {
+  height: 220px;
+}
+
+
+.card {
+  position: relative; /* the name is positioned inside this card */
+}
+
+/* ---------------- */

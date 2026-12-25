@@ -75,7 +75,7 @@ function Home() {
           <div className="flex justify-between items-center w-full mb-4">
             <article className="flex flex-col gap-2">
               <div className="flex items-end gap-2">
-                <span className="text-5xl font-bold gradient-black-bg">06</span>
+                <span className="text-5xl font-bold gradient-black-bg">12</span>
                 <p className="text-black/70 text-sm">
                   Situations <br /> Dominated
                 </p>
@@ -91,8 +91,8 @@ function Home() {
               </div>
             </article>
           </div>
-          <p className="flex justify-center items-center gap-2 border-t text-center text-md py-2 bg-black/90 ">
-            <img src="/icons/uk.png" alt="" className="h-5 w-5" />
+          <p className="flex justify-center items-center gap-2 border-t text-center text-lg py-2 bg-black/90 ">
+            <img src="/icons/uk.png" alt="" className="h-6 w-7" />
 
             <span className="gradient">English C2</span>
           </p>

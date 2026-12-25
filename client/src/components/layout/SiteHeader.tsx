@@ -21,7 +21,7 @@ function SiteHeader() {
   }, [data]);
 
   return (
-    <header className="w-full sticky flex items-center justify-between">
+    <header className="w-full sticky flex items-center justify-between z-20">
       <div>
       <Menu />
       </div>

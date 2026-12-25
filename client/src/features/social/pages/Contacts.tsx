@@ -7,26 +7,16 @@ function Contacts() {
   const [selectedContact, setSelectedContact] = useState(null);
   const [chatId, setChatId] = useState(null);
 
-  const {
-    data: contacts,
-    loading,
-    error,
-    getItem,
-  } = useGenericGet();
+  const { data: contacts, loading, error, getItem } = useGenericGet();
 
-  const {
-    addItem,
-  } = useGenericPost();
+  const { addItem } = useGenericPost();
 
   useEffect(() => {
     getItem("/contacts");
   }, []);
 
   async function openChat(contact) {
-    const createdChatId = await addItem(
-      `/chat/${contact.id}`,
-      {}
-    );
+    const createdChatId = await addItem(`/chat/${contact.id}`, {});
 
     setSelectedContact(contact);
     setChatId(createdChatId);
@@ -44,10 +34,7 @@ function Contacts() {
           Back to contacts
         </button>
 
-        <Chat
-          chatId={chatId}
-          contact={selectedContact}
-        />
+        <Chat chatId={chatId} contact={selectedContact} />
       </section>
     );
   }
@@ -60,31 +47,83 @@ function Contacts() {
     return <p>Could not load contacts.</p>;
   }
 
+  // Imagine you have 7 candies and share them between 3 friends. Each one gets 2, and 1 candy is left. So: 7 % 3 = 1
+
+  // With % 3, result will be always 0, 1, 2, we make groups of 3
+
+  /*
+  0 % 4 = 0
+  1 % 4 = 1
+  2 % 4 = 2
+  3 % 4 = 3
+  4 % 4 = 0
+
+  Divide by 4 and keep only the whole number (ignore the decimals).
+Multiply that whole number by 4.
+Subtract the result from your original number
+
+  0 / 4 = 0
+  0 x 4 = 0
+  0 - 0 = 0
+
+  1 / 4 = 0,25 (whole number = 0)
+  0 x 4 = 0
+  1 - 0 = 1 (subtract the result from your original number = modulo)
+
+
+
+  */
+
+  function getSize(index) {
+    const position = index % 4; // always 0, 1, 2 or 3, we use 4 becuse we want to cut it in group of 4, L s s L... = 0  1  2  3 | 0  1  2  3 |
+
+    if (position === 0 || position === 3) {
+      return "large";
+    }
+    return "short";
+  }
+
+  function showCard(contact, index) {
+    return (
+      <article
+        key={contact.id}
+        className={"card " + getSize(index)}
+        onClick={() => openChat(contact)}
+      >
+        <img src={contact.photoUrl || "/posts_img/1.jpg"} alt={contact.name} className="w-full h-full object-cover" />
+        <section className="absolute bottom-3 w-full text-white text-center">
+          <span className="text-sm">
+            {contact.name} {contact.lastname}
+          </span>
+          <p className="text-[10px] opacity-70">Lorem ipsum dolor sit amet...</p>
+        </section>
+      </article>
+    );
+  }
+
   return (
     <section>
-      <h1>Contacts</h1>
-
       {contacts && contacts.length === 0 && (
         <p>You do not have contacts yet.</p>
       )}
 
-      {contacts &&
-        contacts.map((contact) => (
-          <article
-            key={contact.id}
-            onClick={() => openChat(contact)}
-          >
-            <img
-              src={contact.avatarUrl}
-              alt={`${contact.name} avatar`}
-              className="h-10"
-            />
+      {/* */}
+      <div className="columns">
+        {/* left*/}
+        <div className="column">
+          {contacts?.map(
+            (contact, index) => index % 2 === 0 && showCard(contact, index),
+          )}
+        </div>
 
-            <span>
-              {contact.name} {contact.lastname}
-            </span>
-          </article>
-        ))}
+        {/* right */}
+
+        <div className="column">
+          {contacts?.map(
+            (contact, index) => index % 2 === 1 && showCard(contact, index),
+          )}
+        </div>
+      </div>
     </section>
   );
 }
