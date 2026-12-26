@@ -16,27 +16,26 @@ function SiteHeader() {
       getItem("/users/" + id);
     }
   }, []);
-  useEffect(() => {
-    console.log("DATA:", data);
-  }, [data]);
 
   return (
-    <header className="w-full sticky flex items-center justify-between z-20">
+    <header className="w-full sticky flex items-center justify-between z-20 bg-black text-white">
       <div>
-      <Menu />
+        <Menu invert="invert"/>
       </div>
 
-      <div className="flex gap-2">
-        <img src="/icons/uk.png" alt="" className="h-6 w-6" />
-        <span>English</span>
-        <span>C1</span>
+      <div className="flex items-center gap-2">
+        <img src="/icons/uk.png" alt="" className="h-8 w-10" />
+        <div className="flex flex-col text-sm">
+          <span>English</span>
+          <span>C1 Level</span>
+        </div>
       </div>
 
       <div className="p-4">
-
-      {data && <img src={data.avatarUrl} alt="" className="h-10 w-10 object-cover" />}
+        {data && (
+          <img src={data.avatarUrl} alt="" className="h-10 w-10 object-cover" />
+        )}
       </div>
-
     </header>
   );
 }

@@ -81,15 +81,14 @@ if (error) {
 
   return (
     <section>
-      <div className="absolute z-20 invert opacity-40 w-full">
-        <Menu />
+      <div className="absolute z-20 w-full">
+        <Menu invert="invert" opacity="opacity-60"/>
       </div>
       {/* 
       <h1>Post something.</h1>
       */}
 
-      
-
+      {/* 
       <form onSubmit={handlePostSubmit(sendPost)} className="mb-3 z-55">
         <Card>
           <CardHeader>
@@ -131,9 +130,10 @@ if (error) {
           </CardFooter>
         </Card>
       </form>
-
-
+*/}
       <div className="h-screen w-full overflow-y-scroll snap-y snap-mandatory">
+        {/* We like to send this: */}
+
         {dataPosts &&
           dataPosts.map((post, index) => {
             // Split content into words
@@ -152,9 +152,12 @@ if (error) {
                 className="h-full w-full snap-start snap-always text-background relative flex flex-col justify-between overflow-hidden bg-black/40 pt-10 pb-10"
               >
                 <div>
-                  <video src="/video/video2.mp4" autoPlay muted className="absolute inset-0 -z-10 w-full h-full object-cover">
-
-                  </video>
+                  <video
+                    src="/video/video2.mp4"
+                    autoPlay
+                    muted
+                    className="absolute inset-0 -z-10 w-full h-full object-cover"
+                  ></video>
                   {/* 
                   <img
                     src="/posts_img/1.jpg"
@@ -163,21 +166,34 @@ if (error) {
                   />
                   */}
                   <section className="flex flex-col justify-center items-center gap-2 text-sm mt-10">
-                    <div className="flex gap-2">
-                      <span className="glass-card-2 border border-white/10">Workout</span>
-                      <span className="glass-card-2 border border-white/10">Developer</span>
-                      <span className="glass-card-2 border border-white/10">Design</span>
+                    <div className="flex items-center gap-2">
+                      <span className="backdrop-blur-[50px] p-2 bg-black/20 border border-white/10">
+                        Workout
+                      </span>
+                      <span className="backdrop-blur-[50px] p-2 bg-black/20 border border-white/10">
+                        Developer
+                      </span>
+                      <span className="backdrop-blur-[50px] p-2 bg-black/20 border border-white/10">
+                        Design
+                      </span>
                     </div>
                     <div className="flex gap-2 mb-3">
-                      <span className="glass-card-2 border border-white/10">Jewelry</span>
-                      <span className="glass-card-2 border border-white/10">Archery</span>
+                      <span className="backdrop-blur-[50px] p-2 bg-black/20 border border-white/10">
+                        Jewelry
+                      </span>
+                      <span className="backdrop-blur-[50px] p-2 bg-black/20 border border-white/10">
+                        Archery
+                      </span>
                     </div>
-                  <section className="flex items-center gap-2 text-white/60">
-                    <img src="/icons/moon.svg" alt="" className="invert w-4 h-4 opacity-60" />
-                    <span>22:13</span>
+                    <section className="flex items-center gap-2 text-white/60">
+                      <img
+                        src="/icons/moon.svg"
+                        alt=""
+                        className="invert w-4 h-4 opacity-60"
+                      />
+                      <span>22:13</span>
+                    </section>
                   </section>
-                  </section>
-
                 </div>
 
                 <div>
@@ -196,17 +212,16 @@ if (error) {
                       />
                     </div>
 
-                    
-
                     <p className="text-2xl font-bold tracking-tighter text-center">
                       <span className="text-white/70">{firstHalf} </span>
                       <span className="text-white/50">{secondHalf}</span>
                     </p>
 
-                  {/* Depends of the hour of the user if connects, point in green will be on for 1 hour more.*/}
+                    {/* Depends of the hour of the user if connects, point in green will be on for 1 hour more.*/}
                     <p className="flex gap-1 opacity-90 border-t-1 border-white/30 p-2 px-4">
                       <span className="flex gap-1 items-center">
-                       <span className="text-green-500">•</span> {post.user.name} {post.user.lastname}{" "}
+                        <span className="text-green-500">•</span>{" "}
+                        {post.user.name} {post.user.lastname}{" "}
                         <img
                           src="/icons/location.svg"
                           alt=""
@@ -236,7 +251,7 @@ if (error) {
                   </section>
                   <div className="flex gap-4 p-4">
                     <button
-                      className="glass-card flex flex-1 items-center justify-center bg-white/10 py-1"
+                      className="btn flex flex-1 items-center justify-center bg-white/10 py-1 border border-white/10 backdrop-blur-sm"
                       onClick={() => sendFriendRequest(post.user.id)}
                     >
                       <img
@@ -244,10 +259,11 @@ if (error) {
                         alt=""
                         className="h-10 p-2 invert"
                       />
+                      
                     </button>
 
                     <button
-                      className="glass-card flex flex-1 items-center justify-center bg-white/20 py-1"
+                      className="flex flex-1 items-center justify-center bg-white/20 py-1 border border-white/10 backdrop-blur-sm"
                       onClick={() => sendFriendRequest(post.user.id)}
                     >
                       <span className="flex items-center">

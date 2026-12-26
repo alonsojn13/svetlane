@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import useGenericGet from "@/hooks/useGenericGet";
 import useGenericPost from "@/hooks/useGenericPost";
 import Chat from "@/features/social/components/Chat";
+import Menu from "@/components/layout/Menu";
 
 function Contacts() {
   const [selectedContact, setSelectedContact] = useState(null);
@@ -23,20 +24,7 @@ function Contacts() {
   }
 
   if (selectedContact) {
-    return (
-      <section>
-        <button
-          onClick={() => {
-            setSelectedContact(null);
-            setChatId(null);
-          }}
-        >
-          Back to contacts
-        </button>
-
-        <Chat chatId={chatId} contact={selectedContact} />
-      </section>
-    );
+    return <Chat chatId={chatId} contact={selectedContact} />;
   }
 
   if (loading) {
@@ -83,21 +71,32 @@ Subtract the result from your original number
     return "short";
   }
 
-  /* sss*/
+  /* PUT HOUR CUT IT + ICON SOLO OF 4 CLIMATES (SUN,RAINY,STORM,SNOW), ask to user their country + state friendly*/
 
   function showCard(contact, index) {
     return (
       <article
         key={contact.id}
-        className={"card " + getSize(index)}
+        className={"card w-full " + getSize(index)}
         onClick={() => openChat(contact)}
       >
-        <img src={contact.photoUrl || "/posts_img/1.jpg"} alt={contact.name} className="w-full h-full object-cover" />
+        <img
+          src={contact.photoUrl || "/posts_img/1.jpg"}
+          alt={contact.name}
+          className="w-full h-full object-cover opacity-60"
+        />
+
+        <section className="absolute w-full top-3 left-3 text-white/60">
+          <span>14:12</span>
+        </section>
+
         <section className="absolute bottom-3 w-full text-white text-center">
           <span className="text-sm">
             {contact.name} {contact.lastname}
           </span>
-          <p className="text-[10px] opacity-70">Lorem ipsum dolor sit amet...</p>
+          <p className="text-[10px] opacity-70">
+            Lorem ipsum dolor sit amet...
+          </p>
         </section>
       </article>
     );
@@ -105,12 +104,13 @@ Subtract the result from your original number
 
   return (
     <section>
+
       {contacts && contacts.length === 0 && (
         <p>You do not have contacts yet.</p>
       )}
 
       {/* */}
-      <div className="columns">
+      <div className="flex gap-0.5">
         {/* left*/}
         <div className="column">
           {contacts?.map(

@@ -11,14 +11,14 @@ import { useEffect } from "react";
 function handleLogout() {}
 
 
-function Menu() {
+function Menu({invert = "", opacity = "" }) {
 
 
   
   return (
       <details className="w-full z-10">
         <summary className="p-4 list-none">
-          <img src={hamMenu} alt="" className="h-8" />
+          <img src={hamMenu} alt="" className={`h-8 ${invert} ${opacity} `} />
         </summary>
 
         <ul

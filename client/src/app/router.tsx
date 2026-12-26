@@ -33,8 +33,8 @@ export const router = createBrowserRouter([
       {
         /* Social Media */
       },
-      { path: "/contacts", element: <Contacts /> },
       { path: "/mailbox", element: <Mailbox /> },
+      { path: "/contacts", element: <Contacts /> },
 
       {
         /* Learning */
@@ -44,15 +44,16 @@ export const router = createBrowserRouter([
       { path: "/real-life-situations", element: <RLSituations /> },
       { path: "/words", element: <Words /> },
       { path: "/grammar", element: <Grammar /> },
-
-
     ],
   },
-      { path: "/feed", element: <Feed /> },
 
   {
     // Pages without Layout.
     element: <PublicLayout />,
-    children: [{ path: "/", element: <Auth></Auth> }],
+    children: [
+      { path: "/", element: <Auth></Auth> },
+      { path: "/feed", element: <Feed /> },
+
+    ],
   },
 ]);

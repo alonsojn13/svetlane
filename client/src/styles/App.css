@@ -51,12 +51,6 @@
   --color-terciary: var(--terciary);
 }
 
-.site-bg-grid {
-  background-image:
-    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
 
 /* Light Mode */
 :root {
@@ -140,6 +134,13 @@
   }
 }
 
+.site-bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
 .profileBlur {
   position: absolute;
   bottom: 0;
@@ -163,35 +164,6 @@
   mask-image: linear-gradient(to top, black 10%, transparent 100%);
 }
   */
-
-.glass-card {
-  color: rgb(220, 220, 220, 0.8);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.glass-card-2 {
-  background: rgba(255, 255, 255, 0.05);
-  color: rgb(220, 220, 220, 0.8);
-  backdrop-filter: blur(50px);
-  -webkit-backdrop-filter: blur(50px);
-  position: relative;
-  overflow: hidden;
-  padding: 8px;
-}
-
-.glass-card-3 {
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(42, 42, 42, 0.8);
-  backdrop-filter: blur(50px);
-  -webkit-backdrop-filter: blur(50px);
-  position: relative;
-  overflow: hidden;
-  padding: 8px;
-}
 
 .gradient {
   background: linear-gradient(
@@ -225,12 +197,12 @@
 
 .gradient-animated {
   background: linear-gradient(
-    30deg,
-    #f4f4f4,
-    #f4f4f4,
-    #646464,
-    #f4f4f4,
-    #f4f4f4
+    60deg,
+    #171717,
+    #171717,
+    #868686,
+    #171717,
+    #171717
   );
   background-size: 200% 100%;
   background-clip: text;
@@ -250,16 +222,11 @@
 }
 
 /* Contacts Grid */
-.columns {
-  display: flex;
-  gap: 10px;
-}
-
 .column {
   flex: 1; /* both columns have the same width */
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 2.5px;
 }
 
 .large {
@@ -272,6 +239,108 @@
 
 .card {
   position: relative; /* the name is positioned inside this card */
+  background-color: rgb(0, 0, 0);
 }
 
 /* ---------------- */
+
+
+/* Outside lines */
+
+.box-outside-lines {
+  position: relative;   /* no pongas position en el <p> */
+  margin: 20px;
+  padding:1.5rem 1rem 2rem 2rem;
+}
+
+.box-outside-lines p {
+  margin: 0;
+}
+
+.box-outside-lines::before,
+.box-outside-lines::after,
+.box-outside-lines p::before,
+.box-outside-lines p::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+/* ARRIBA */
+.box-outside-lines::before {
+  top: 0;
+  left: 0;          /* cuánto sobresale a la izquierda */
+  right: 0;         /* cuánto sobresale a la derecha */
+  border-top: 1px solid #8c8c8c;
+}
+
+/* ABAJO */
+.box-outside-lines::after {
+  bottom: 0;
+  left: 0px;
+  right: 0;
+  border-top: 1px solid #8c8c8c;
+}
+
+/* IZQUIERDA */
+.box-outside-lines p::before {
+  left: 0;
+  top: -40px;           /* cuánto sobresale arriba */
+  bottom: -30px;        /* cuánto sobresale abajo */
+  border-left: 1px solid #8c8c8c;
+}
+
+/* DERECHA */
+.box-outside-lines p::after {
+  right: 0;
+  top: -30px;
+  bottom: -30px;
+  border-left: 1px solid #8c8c8c;
+}
+
+/* ---------------- */
+
+
+/* GLASS CARD DIRT */
+
+/* 
+.glass-card-6 {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  backdrop-filter: blur(4px) saturate(1.8);
+  color: #fff;
+  
+}
+
+.glass-card-6::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1 320%27><defs><radialGradient id=%27lg-hl%27 cx=%2750%%27 cy=%2750%%27 r=%2750%%27><stop offset=%270%%27 stop-color=%27%23ffffff%27 stop-opacity=%270.20%27/><stop offset=%2770%%27 stop-color=%27%23ffffff%27 stop-opacity=%270.04%27/><stop offset=%27100%%27 stop-color=%27%23ffffff%27 stop-opacity=%270%27/></radialGradient></defs><circle cx=%27160%27 cy=%27160%27 r=%27160%27 fill=%27url(%23lg-hl)%27/></svg>");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  filter: blur(35px);
+  opacity: 0.85;
+  mix-blend-mode: screen;
+  z-index: 0;
+}
+
+.glass-card-6::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.62 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glass-card-6 > * {
+  position: relative;
+  z-index: 2;
+}
+
+*/
