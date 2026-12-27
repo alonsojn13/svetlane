@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import useGenericGet from "@/hooks/useGenericGet";
 import useGenericPost from "@/hooks/useGenericPost";
 import Chat from "@/features/social/components/Chat";
-import Menu from "@/components/layout/Menu";
+import Menu from "@/components/layout/CompleteMenu";
 
 function Contacts() {
   const [selectedContact, setSelectedContact] = useState(null);

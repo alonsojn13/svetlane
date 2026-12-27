@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { jwtDecode } from "jwt-decode";
 import useGenericGet from "@/hooks/useGenericGet";
 import useGenericPost from "@/hooks/useGenericPost";
-import Menu from "@/components/layout/Menu";
+import Menu from "@/components/layout/CompleteMenu";
 
 function Chat({ chatId, contact }) {
   const [content, setContent] = useState("");
@@ -66,9 +66,6 @@ function Chat({ chatId, contact }) {
 
   return (
     <section>
-      <div className="absolute z-20 invert opacity-40 w-full">
-        <Menu />
-      </div>
 
       <section className="pt-10 mx-2 mb-4">
         {messages &&

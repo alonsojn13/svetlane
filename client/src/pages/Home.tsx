@@ -65,13 +65,11 @@ function Home() {
 
           {/* Always use "that" word to remember what are we fighting for*/}
           <p className="absolute bottom-2 left-2 right-2 backdrop-blur-sm py-4 text-center border text-white bg-black/50 ">
-            <Link to="/training">Reach that interview</Link>
-          </p>
-        </div>
-        <p className="flex flex-col items-center bg-black w-full p-2 text-white/70 mt-1">
           <span className="flex gap-1"><img src="/icons/uk.png" alt="" className="h-6 w-6" /> English</span>
           <span>C1 Level</span>
-        </p>
+          </p>
+        </div>
+    
       </div>
 
       <div className="flex justify-center items-center gap-8 mb-4">
@@ -94,6 +92,8 @@ function Home() {
           </div>
         </article>
       </div>
+
+      <p className="text-center text-sm mx-10">In terms of situations dominated, gramatical concepts learned and more important: by your monthly reviews. You're a 20% capabable in English C2 Level.</p>
     </div>
   );
 }

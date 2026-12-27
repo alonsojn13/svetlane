@@ -1,7 +1,9 @@
 import { useEffect } from "react";
-import Menu from "./Menu";
+import Menu from "./CompleteMenu";
 import { jwtDecode } from "jwt-decode";
 import useGenericGet from "@/hooks/useGenericGet";
+import { Link } from "react-router-dom";
+import ProfileMenu from "./ProfileMenu";
 
 function SiteHeader() {
   const { data, error, loading, getItem } = useGenericGet();
@@ -18,11 +20,38 @@ function SiteHeader() {
   }, []);
 
   return (
-    <header className="w-full sticky flex items-center justify-between z-20 bg-black text-white">
-      <div>
-        <Menu invert="invert"/>
-      </div>
+    <header className="w-full fixed bottom-0 flex items-center justify-between z-20 bg-foreground text-white p-3 px-6">
 
+      <section>
+        <Link to={"/review"} className="flex flex-col items-center gap-1">
+          <img src="/icons/review.svg" alt="" className="h-5 w-5 invert" />
+          <span className="text-sm text-primary-foreground">Review</span>
+        </Link>
+      </section>
+
+
+      <section>
+        <Link to={"/progress"} className="flex flex-col items-center gap-1">
+          <img src="/icons/progress.svg" alt="" className="h-6 w-6 invert" />
+          <span className="text-sm text-primary-foreground">Progress</span>
+        </Link>
+      </section>
+
+      <section>
+        <Link to={"/continue"} className="flex flex-col items-center gap-1">
+          <img src="/icons/star.svg" alt="" className="h-5 w-5 invert" />
+          <span className="text-sm text-primary-foreground">Continue</span>
+        </Link>
+      </section>
+
+      <section>
+        <Link to={"/contacts"} className="flex flex-col items-center gap-1">
+          <img src="/icons/people.svg" alt="" className="h-5 w-5 invert" />
+          <span className="text-sm text-primary-foreground">Friends</span>
+        </Link>
+      </section>
+
+      {/* 
       <div className="flex items-center gap-2">
         <img src="/icons/uk.png" alt="" className="h-8 w-10" />
         <div className="flex flex-col text-sm">
@@ -30,11 +59,10 @@ function SiteHeader() {
           <span>C1 Level</span>
         </div>
       </div>
+          */}
 
-      <div className="p-4">
-        {data && (
-          <img src={data.avatarUrl} alt="" className="h-10 w-10 object-cover" />
-        )}
+      <div className="flex flex-col items-center">
+        <ProfileMenu />
       </div>
     </header>
   );

@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import useGenericPost from "@/hooks/useGenericPost";
-import Menu from "@/components/layout/Menu";
+import Menu from "@/components/layout/CompleteMenu";
 
 const token = localStorage.getItem("token");
 const decoded = token ? jwtDecode(token) : null;
