@@ -5,7 +5,8 @@ import { API_URL } from "@/config.js";
 function useGenericPatch() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(
+    false);
 
   const patchItem = async (url, payload) => {
     setLoading(true);

@@ -80,6 +80,7 @@ function ProfileMenu() {
           <Link to="/mailbox">Inbox</Link>
         </li>
 
+        {/* MAKE IN BOXES WITH IMGS IN BACKGROUND */}
         <section className="flex items-center gap-5">
           <li className="border py-1 px-4 text-sm flex items-center gap-2">
             <img
@@ -87,7 +88,9 @@ function ProfileMenu() {
               alt=""
               className="h-2 w-2 invert"
             />
-            <Link to="/plans">Plans: Unlock all the posibilities</Link>
+            <Link to="/plans" className="gradient-animated-foreground">
+              Plans: Unlock all the posibilities
+            </Link>
           </li>
 
           <li className="">

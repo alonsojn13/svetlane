@@ -45,16 +45,24 @@ function Mailbox() {
   }
 
   return (
-    <div className="p-20 text-center flex flex-col justify-center">
+    <div className="p-10 text-center flex flex-col justify-center">
       {/* 
       <section className="flex gap-5 justify-center mb-10">
         <button onClick={() => setStep(1)}>Received</button>
         <button onClick={() => setStep(2)}>Sent</button>
       </section>
-*/}
+      */}
       {step == 1 && (
         <section>
-         
+          <section className="flex justify-end pt-2 mb-10 ">
+            <button
+              onClick={() => setStep(2)}
+              className="flex items-center gap-2"
+            >
+              View Sent{" "}
+              <img src="/icons/arrow-right.svg" alt="" className="h-4 w-4" />
+            </button>
+          </section>
           {frReceived &&
             frReceived.map((fr, index) => {
               return (
@@ -74,18 +82,31 @@ function Mailbox() {
               );
             })}
           {frReceived && frReceived.length === 0 && (
-            <span>There's no friend requests received</span>
+            <section className="flex flex-col items-center gap-10">
+              <span className="text-secondary">
+                There's no friend requests received
+              </span>
+
+              <img
+                src="/icons/inbox.svg"
+                alt=""
+                className="h-20 w-20 opacity-60"
+              />
+            </section>
           )}
-           <section className="mt-10">
-            <button onClick={() => setStep(2)} className="">View Sent <img src="/icons/arrow-right.svg" alt="" className="h-4 w-4" /></button>
-          </section>
         </section>
       )}
 
       {step == 2 && (
         <section>
-          <section className="flex gap-5 justify-center mb-10">
-            <button onClick={() => setStep(1)} className="flex items-center gap-1">Received <img src="/icons/arrow-right.svg" alt="" className="h-4 w-4" /></button>
+          <section className="flex justify-end pt-2 mb-10 ">
+            <button
+              onClick={() => setStep(1)}
+              className="flex items-center gap-2"
+            >
+              View Received{" "}
+              <img src="/icons/arrow-right.svg" alt="" className="h-4 w-4" />
+            </button>
           </section>
           {frSent &&
             frSent.map((fr, index) => {
@@ -104,7 +125,17 @@ function Mailbox() {
               );
             })}
           {frSent && frSent.length === 0 && (
-            <span>There's no friend requests sent</span>
+            <section className="flex flex-col items-center gap-10">
+              <span className="text-secondary">
+                There's no friend requests sent
+              </span>
+
+              <img
+                src="/icons/inbox.svg"
+                alt=""
+                className="h-20 w-20 opacity-60"
+              />
+            </section>
           )}
         </section>
       )}

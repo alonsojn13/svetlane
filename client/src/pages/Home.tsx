@@ -57,43 +57,77 @@ function Home() {
         </p>
       </section>
 
-      <p className="text-center text-sm mb-1">Every day is a new opportunity</p>
+      {/* 730 phrases */}
+      <p className="text-center text-sm mb-2 pb-2 px-6 w-fit mx-auto">
+        Every day is a new opportunity
+      </p>
 
       <div className="flex flex-col items-center w-70 mx-auto mb-10">
         <div className="relative">
-          <video autoPlay muted src="/video/greeting.mp4"></video>
+          <video autoPlay muted playsInline src="/video/greeting.mp4"></video>
 
           {/* Always use "that" word to remember what are we fighting for*/}
-          <p className="absolute bottom-2 left-2 right-2 backdrop-blur-sm py-4 text-center border text-white bg-black/50 ">
-          <span className="flex gap-1"><img src="/icons/uk.png" alt="" className="h-6 w-6" /> English</span>
-          <span>C1 Level</span>
+          <p className="absolute bottom-0 left-0 right-0 bg-black/70  border text-white flex flex-col items-center text-sm ">
+            <span className="flex gap-2 py-3">
+              <img src="/icons/uk.png" alt="" className="h-5 w-5" /> English -
+              C2 Level
+            </span>
           </p>
         </div>
-    
       </div>
 
-      <div className="flex justify-center items-center gap-8 mb-4">
-        <article>
-          <div className="flex flex-col items-center text-center gap-1">
-            <span className="text-7xl font-bold gradient-animated">16</span>
-            <p className="gradient-animated text-sm">
-              Situations <br /> Dominated
-            </p>
-          </div>
-        </article>
+      <div className="flex justify-center items-center flex-col gap-4">
+        <section className="flex justify-center items-center gap-8 mb-4">
+          <article>
+            <div className="flex">
+              <span className="text-[20px] font-light pr-1 pt-5">#.</span>
+              <section className="flex flex-col items-center text-center gap-1">
+                <span className="text-7xl font-bold gradient-animated flex">
+                  16
+                </span>
+                <p className=" text-sm">
+                  Real-Life <br /> Situations <br /> Dominated 
+                </p>
+              </section>
+            </div>
+          </article>
 
-        <span className="self-stretch border-black/60 border-l"></span>
-        <article>
-          <div className="flex flex-col items-center text-center gap-1">
-            <span className="text-7xl font-bold gradient-animated">23</span>
-            <p className="gradient-animated text-sm">
-              Grammar <br /> Concepts
-            </p>
-          </div>
-        </article>
+          <span className="self-stretch border-black/40 border-l"></span>
+          <article>
+            <div className="flex">
+              <span className="text-[20px] font-light pr-1 pt-5 ">#.</span>
+              <section className="flex flex-col items-center text-center gap-1">
+                <span className="text-7xl font-bold gradient-animated flex ">
+                  23
+                </span>
+                <p className=" text-sm">
+                  Grammar <br /> Concepts <br /> Dominated
+                </p>
+              </section>
+            </div>
+          </article>
+        </section>
+
+        <p className="text-center text-md mx-10 max-w-90 font-bold tracking-tight leading-7 ">
+          In terms of situations dominated, gramatical concepts learned and more
+          important by your{" "}
+          <span className="text-black-700">weekly and monthly reviews. </span> 
+          <span className="opacity-50">
+            You're 23% capable in English C2 Level
+          </span>{" "}
+          by writing, listening, speaking, comprehending and reading.
+          <span className="ml-2 flex border-b w-fit inline">
+          <img src="/icons/arrow-right.svg" alt="" className="h-3 w-3 inline mr-1" />
+            see here the calculation. 
+          </span> <br /><br />
+          <span className="font-light pl-1">In concordance with our terms to be able to make our certified tests, you can test yourself now in a <span className=" flex border-b w-fit inline">
+          <img src="/icons/arrow-right.svg" alt="" className="h-3 w-3 inline mr-1" />
+            SVT-C2
+          </span> English exam.
+                
+          </span>
+        </p>{" "}{" "}
       </div>
-
-      <p className="text-center text-sm mx-10">In terms of situations dominated, gramatical concepts learned and more important: by your monthly reviews. You're a 20% capabable in English C2 Level.</p>
     </div>
   );
 }

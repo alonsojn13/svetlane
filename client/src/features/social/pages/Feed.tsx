@@ -156,6 +156,7 @@ if (error) {
                     src="/video/video2.mp4"
                     autoPlay
                     muted
+                    playsInline
                     className="absolute inset-0 -z-10 w-full h-full object-cover"
                   ></video>
                   {/* 

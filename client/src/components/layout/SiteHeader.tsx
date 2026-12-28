@@ -20,7 +20,8 @@ function SiteHeader() {
   }, []);
 
   return (
-    <header className="w-full fixed bottom-0 flex items-center justify-between z-20 bg-foreground text-white p-3 px-6">
+    <header className="w-full fixed bottom-0 z-20  text-white ">
+      <div className="relative w-full flex items-center justify-between p-3 px-6 before:absolute before:inset-0 before:-z-10 before:bg-black/80 before:backdrop-blur-[5px]">
 
       <section>
         <Link to={"/review"} className="flex flex-col items-center gap-1">
@@ -64,8 +65,9 @@ function SiteHeader() {
       <div className="flex flex-col items-center">
         <ProfileMenu />
       </div>
-    </header>
-  );
+
+      </div>
+    </header>  );
 }
 
 export default SiteHeader;

@@ -71,7 +71,7 @@ Avoid using a repeated effect, instead use our dv
   --primary: oklch(0.205 0 0); /* for light bg */
   --primary-foreground: rgb(208, 208, 208); /* for dark bg*/
 
-  --secondary: oklch(27.274% 0.00003 271.152); 
+  --secondary: oklch(36.768% 0.00004 271.152); 
   --secondary-foreground: rgb(148, 148, 148);
 
   --terciary: rgb(145, 144, 144);
@@ -191,20 +191,6 @@ Avoid using a repeated effect, instead use our dv
   -webkit-background-clip: text;
 }
 
-.gradient-black-bg {
-  background: linear-gradient(
-    60deg,
-    #2d2d2d,
-    #2d2d2d,
-    #a3a3a3,
-    #2d2d2d,
-    #2d2d2d
-  );
-  background-size: 100% 100%;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -webkit-background-clip: text;
-}
 
 .gradient-animated {
   background: linear-gradient(
@@ -214,6 +200,22 @@ Avoid using a repeated effect, instead use our dv
     #868686,
     #171717,
     #171717
+  );
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  animation: moveGradient 12s linear infinite;
+}
+
+.gradient-animated-foreground {
+  background: linear-gradient(
+    60deg,
+    #d3d3d3,
+    #d3d3d3,
+    #686868,
+    #d3d3d3,
+    #d3d3d3
   );
   background-size: 200% 100%;
   background-clip: text;
